@@ -1,0 +1,595 @@
+{
+  "scope": "forward MHA code paths; shared headers may contain other branches",
+  "repositories": [
+    {
+      "id": "dao-flash-attention",
+      "url": "https://github.com/Dao-AILab/flash-attention",
+      "commit": "0d0376354223f4be5ce48fb373f44753164431f9",
+      "sources": [
+        {
+          "path": "csrc/flash_attn/src/flash_fwd_kernel.h",
+          "blob": "76cb1ef7a79909f2bb2e1949a9a90634059c0f30",
+          "lines": 1306,
+          "role": "FA2 Q-block mainloop、Split-KV 与 combine"
+        },
+        {
+          "path": "csrc/flash_attn/src/flash_fwd_launch_template.h",
+          "blob": "f8ab4f70e65392115486ed69a51742639c6aed4e",
+          "lines": 328,
+          "role": "SM80 kernel launch 与 tile dispatch"
+        },
+        {
+          "path": "hopper/flash_api.cpp",
+          "blob": "56882b69546713102c36322bb66cec52b023b16c",
+          "lines": 1772,
+          "role": "Forward / KV cache API 与参数"
+        },
+        {
+          "path": "hopper/flash_fwd_launch_template.h",
+          "blob": "43567a52ecfb05152c46583b38c9155ebb496fc3",
+          "lines": 226,
+          "role": "Hopper launch、配置选择"
+        },
+        {
+          "path": "hopper/flash_fwd_kernel_sm90.h",
+          "blob": "47b3817cd281d772e7366347682e97e4cb4cd861",
+          "lines": 458,
+          "role": "Producer/consumer warpgroup、寄存器配额、epilogue"
+        },
+        {
+          "path": "hopper/mainloop_fwd_sm90_tma_gmma_ws.hpp",
+          "blob": "b90150b2aebbefbd43d64a3d3ae5a00da9ecf700",
+          "lines": 1751,
+          "role": "TMA load、WGMMA QK/PV、softmax overlap"
+        },
+        {
+          "path": "hopper/softmax.h",
+          "blob": "8fcdb6bd07083649fcfc1c78202af194aa237f99",
+          "lines": 170,
+          "role": "在线 softmax 与 O 重缩放"
+        },
+        {
+          "path": "hopper/epilogue_fwd.hpp",
+          "blob": "fd3485ce6be48fb9dd0894cdcdf23c79838fb023",
+          "lines": 485,
+          "role": "输出与 LSE 写回"
+        },
+        {
+          "path": "hopper/mask.h",
+          "blob": "d43e5ee156af61b1d13520d37e3e7f82a6407ee0",
+          "lines": 166,
+          "role": "causal / local mask"
+        },
+        {
+          "path": "hopper/seqlen.h",
+          "blob": "5547238b34892248ac2e2b2c464556136e304468",
+          "lines": 95,
+          "role": "变长序列"
+        },
+        {
+          "path": "hopper/paged_kv.h",
+          "blob": "9ea59bcc2a2378bf0de1d626410146a93cc74420",
+          "lines": 354,
+          "role": "page table、K/V 搬运"
+        },
+        {
+          "path": "hopper/tile_scheduler.hpp",
+          "blob": "241eaed40f88530069b7890e3690eda523f2df4e",
+          "lines": 817,
+          "role": "forward persistent 和 varlen scheduler"
+        },
+        {
+          "path": "hopper/flash_prepare_scheduler.cu",
+          "blob": "1d810c015edf03aab54db03c1c162c92c2ce679d",
+          "lines": 250,
+          "role": "动态调度元数据"
+        },
+        {
+          "path": "hopper/flash_fwd_combine_kernel.h",
+          "blob": "9ba4cafe0a5a8dc49b6635bbf124cc7366c7fc06",
+          "lines": 728,
+          "role": "Split-KV partial O/LSE 合并"
+        },
+        {
+          "path": "hopper/heuristics.h",
+          "blob": "031ea44a0b399c7a6db4e38c273839b08eba1bec",
+          "lines": 59,
+          "role": "tile / split 策略"
+        },
+        {
+          "path": "hopper/tile_size.h",
+          "blob": "8353542c47727a2c4e8c6ab5cceca2d1b9d7434d",
+          "lines": 79,
+          "role": "架构与 head dim 的 tile 配置"
+        },
+        {
+          "path": "hopper/sm90_pipeline_no_cluster.hpp",
+          "blob": "1fb805aec1f358994ae6296f17b3b2c9a8265f61",
+          "lines": 99,
+          "role": "SM90 pipeline mbarrier"
+        },
+        {
+          "path": "hopper/named_barrier.hpp",
+          "blob": "a7dfb6439a234baffd8ffd154ab765c88021498c",
+          "lines": 72,
+          "role": "Named barrier"
+        }
+      ],
+      "license": {
+        "name": "BSD-3-Clause",
+        "path": "LICENSE"
+      }
+    },
+    {
+      "id": "vllm-flash-attention",
+      "url": "https://github.com/vllm-project/flash-attention",
+      "commit": "b995998b455d2490e7864671af5bec495d6f9739",
+      "sources": [
+        {
+          "path": "csrc/flash_attn/src/flash_fwd_kernel.h",
+          "blob": "7b43d725acedf3f74a4503080002e895610b45ca",
+          "lines": 1316,
+          "role": "FA2 Q-block mainloop、Split-KV 与 combine"
+        },
+        {
+          "path": "csrc/flash_attn/src/flash_fwd_launch_template.h",
+          "blob": "fa551f3d67c0839b24821a58258384f129f50286",
+          "lines": 326,
+          "role": "SM80 kernel launch 与 tile dispatch"
+        },
+        {
+          "path": "hopper/flash_api.cpp",
+          "blob": "b7f2f69a62b3234e5de9a2fe015ac4f4a9448d47",
+          "lines": 1771,
+          "role": "Forward / KV cache API 与参数"
+        },
+        {
+          "path": "hopper/flash_fwd_launch_template.h",
+          "blob": "105545b326ed60860c4e6364fa8a8e9b45d7f559",
+          "lines": 247,
+          "role": "Hopper launch、配置选择"
+        },
+        {
+          "path": "hopper/flash_fwd_kernel_sm90.h",
+          "blob": "df416386ea4d33992c7159b349a0340dececd0b5",
+          "lines": 475,
+          "role": "Producer/consumer warpgroup、寄存器配额、epilogue"
+        },
+        {
+          "path": "hopper/mainloop_fwd_sm90_tma_gmma_ws.hpp",
+          "blob": "6f75863e06df1fb9d659d502bb4002b9bf4337fa",
+          "lines": 1891,
+          "role": "TMA load、WGMMA QK/PV、softmax overlap"
+        },
+        {
+          "path": "hopper/softmax.h",
+          "blob": "e167b2e4955979c561c87786c25f22a2ddfc5727",
+          "lines": 191,
+          "role": "在线 softmax 与 O 重缩放"
+        },
+        {
+          "path": "hopper/epilogue_fwd.hpp",
+          "blob": "9725999b27dc76e5a25e1c760118145847a3118a",
+          "lines": 492,
+          "role": "输出与 LSE 写回"
+        },
+        {
+          "path": "hopper/mask.h",
+          "blob": "c3cba01250503ed3ba5115fd0556b7be1f54dca0",
+          "lines": 174,
+          "role": "causal / local mask"
+        },
+        {
+          "path": "hopper/seqlen.h",
+          "blob": "c63221625660628bfa117e37488d4b0f4e76db66",
+          "lines": 111,
+          "role": "变长序列"
+        },
+        {
+          "path": "hopper/paged_kv.h",
+          "blob": "9ea59bcc2a2378bf0de1d626410146a93cc74420",
+          "lines": 354,
+          "role": "page table、K/V 搬运"
+        },
+        {
+          "path": "hopper/tile_scheduler.hpp",
+          "blob": "1109de2b8a4622776dad6cc5fcd497a33289ea50",
+          "lines": 690,
+          "role": "forward persistent 和 varlen scheduler"
+        },
+        {
+          "path": "hopper/flash_prepare_scheduler.cu",
+          "blob": "bc0a51cf0ab61cccdb2accb1897ce376a5f01310",
+          "lines": 250,
+          "role": "动态调度元数据"
+        },
+        {
+          "path": "hopper/flash_fwd_combine_kernel.h",
+          "blob": "cb3f6dbebcbfff5f3e161b2f7a79a9136d3dfdbc",
+          "lines": 716,
+          "role": "Split-KV partial O/LSE 合并"
+        },
+        {
+          "path": "hopper/heuristics.h",
+          "blob": "f8f02710bd792cf28d501e0b1f12097ae0708d63",
+          "lines": 66,
+          "role": "tile / split 策略"
+        },
+        {
+          "path": "hopper/tile_size.h",
+          "blob": "2e437559fc5c1a991a3270a67023a2b03838bfe1",
+          "lines": 118,
+          "role": "架构与 head dim 的 tile 配置"
+        },
+        {
+          "path": "hopper/sm90_pipeline_no_cluster.hpp",
+          "blob": "1fb805aec1f358994ae6296f17b3b2c9a8265f61",
+          "lines": 99,
+          "role": "SM90 pipeline mbarrier"
+        },
+        {
+          "path": "hopper/named_barrier.hpp",
+          "blob": "a7dfb6439a234baffd8ffd154ab765c88021498c",
+          "lines": 72,
+          "role": "Named barrier"
+        },
+        {
+          "path": "csrc/flash_attn/src/flash_fwd_sparse_kernel.h",
+          "blob": "66e44e2e086b3534bf7af108810f37ba4f2c5983",
+          "lines": 689,
+          "role": "SM80 sparse forward candidate"
+        }
+      ],
+      "license": {
+        "name": "BSD-3-Clause",
+        "path": "LICENSE"
+      }
+    },
+    {
+      "id": "sgl-flash-attn",
+      "url": "https://github.com/sgl-project/sgl-flash-attn",
+      "commit": "fc8cbad6b6b90220cf6ef8121c29e299a3ba7d9a",
+      "sources": [
+        {
+          "path": "csrc/flash_attn/src/flash_fwd_kernel.h",
+          "blob": "d492c87b5c879d6f6983c3ba0ac7d03ea2483e0b",
+          "lines": 1294,
+          "role": "FA2 Q-block mainloop、Split-KV 与 combine"
+        },
+        {
+          "path": "csrc/flash_attn/src/flash_fwd_launch_template.h",
+          "blob": "b7831c5e83240146b37226d5c65b64687b02b8e8",
+          "lines": 312,
+          "role": "SM80 kernel launch 与 tile dispatch"
+        },
+        {
+          "path": "hopper/flash_api.cpp",
+          "blob": "43f3387d1dff3d1e1da5b553c6cdeb7dea9a8d50",
+          "lines": 1769,
+          "role": "Forward / KV cache API 与参数"
+        },
+        {
+          "path": "hopper/flash_fwd_launch_template.h",
+          "blob": "43567a52ecfb05152c46583b38c9155ebb496fc3",
+          "lines": 226,
+          "role": "Hopper launch、配置选择"
+        },
+        {
+          "path": "hopper/flash_fwd_kernel_sm90.h",
+          "blob": "47b3817cd281d772e7366347682e97e4cb4cd861",
+          "lines": 458,
+          "role": "Producer/consumer warpgroup、寄存器配额、epilogue"
+        },
+        {
+          "path": "hopper/mainloop_fwd_sm90_tma_gmma_ws.hpp",
+          "blob": "536ff855fd4f18deb8289e7e1ffd08c279e7b887",
+          "lines": 1717,
+          "role": "TMA load、WGMMA QK/PV、softmax overlap"
+        },
+        {
+          "path": "hopper/softmax.h",
+          "blob": "8fcdb6bd07083649fcfc1c78202af194aa237f99",
+          "lines": 170,
+          "role": "在线 softmax 与 O 重缩放"
+        },
+        {
+          "path": "hopper/epilogue_fwd.hpp",
+          "blob": "fd3485ce6be48fb9dd0894cdcdf23c79838fb023",
+          "lines": 485,
+          "role": "输出与 LSE 写回"
+        },
+        {
+          "path": "hopper/mask.h",
+          "blob": "d43e5ee156af61b1d13520d37e3e7f82a6407ee0",
+          "lines": 166,
+          "role": "causal / local mask"
+        },
+        {
+          "path": "hopper/seqlen.h",
+          "blob": "5547238b34892248ac2e2b2c464556136e304468",
+          "lines": 95,
+          "role": "变长序列"
+        },
+        {
+          "path": "hopper/paged_kv.h",
+          "blob": "9ea59bcc2a2378bf0de1d626410146a93cc74420",
+          "lines": 354,
+          "role": "page table、K/V 搬运"
+        },
+        {
+          "path": "hopper/tile_scheduler.hpp",
+          "blob": "241eaed40f88530069b7890e3690eda523f2df4e",
+          "lines": 817,
+          "role": "forward persistent 和 varlen scheduler"
+        },
+        {
+          "path": "hopper/flash_prepare_scheduler.cu",
+          "blob": "1d810c015edf03aab54db03c1c162c92c2ce679d",
+          "lines": 250,
+          "role": "动态调度元数据"
+        },
+        {
+          "path": "hopper/flash_fwd_combine_kernel.h",
+          "blob": "05667698006152ea003851fa5fa99ee6cdec7e14",
+          "lines": 487,
+          "role": "Split-KV partial O/LSE 合并"
+        },
+        {
+          "path": "hopper/heuristics.h",
+          "blob": "031ea44a0b399c7a6db4e38c273839b08eba1bec",
+          "lines": 59,
+          "role": "tile / split 策略"
+        },
+        {
+          "path": "hopper/tile_size.h",
+          "blob": "8353542c47727a2c4e8c6ab5cceca2d1b9d7434d",
+          "lines": 79,
+          "role": "架构与 head dim 的 tile 配置"
+        },
+        {
+          "path": "hopper/sm90_pipeline_no_cluster.hpp",
+          "blob": "1fb805aec1f358994ae6296f17b3b2c9a8265f61",
+          "lines": 99,
+          "role": "SM90 pipeline mbarrier"
+        },
+        {
+          "path": "hopper/named_barrier.hpp",
+          "blob": "a7dfb6439a234baffd8ffd154ab765c88021498c",
+          "lines": 72,
+          "role": "Named barrier"
+        }
+      ],
+      "license": {
+        "name": "BSD-3-Clause",
+        "path": "LICENSE"
+      }
+    },
+    {
+      "id": "hpc-ops",
+      "url": "https://github.com/Tencent/hpc-ops",
+      "commit": "8c9e523be52e7ed59fb83b4d1f35f82d80408149",
+      "sources": [
+        {
+          "path": "src/attention/decode/decode.h",
+          "blob": "bf37a0350e1936ea77e601c6067d23e0004f850a",
+          "lines": 53,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sched_task_info.h",
+          "blob": "66ca38ac4ee2dac6a9f06125cb0813b60d2bcdf7",
+          "lines": 45,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/assign_task.cu",
+          "blob": "c8680a635179c13c04e9e4397ebb72505729d68f",
+          "lines": 496,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/decode.cc",
+          "blob": "b0dad2780b84081b71b3f0cc4cc143a23a129fe7",
+          "lines": 97,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/dynamic/smallm_bf16_dim128_dynamic.cu",
+          "blob": "a115cf66570993014f7f88631b43ba4b0556252b",
+          "lines": 255,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/dynamic/smallm_bf16_dim128_dynamic_splitk_kernels.cuh",
+          "blob": "a4bc06b102e1190c5bc206709ccbcc66d21a6a98",
+          "lines": 339,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/dynamic/smallm_fp8_qkpertoken_perhead_vperhead_dim128_dynamic.cu",
+          "blob": "5a470dc0b505d6d8cb3281834ad347b2e9546aa9",
+          "lines": 282,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/dynamic/smallm_fp8_qkpertoken_perhead_vperhead_dim128_dynamic_splitk_kernels.cuh",
+          "blob": "115d9a07594d630b0a8861da78003a01b6788f8f",
+          "lines": 471,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/dynamic/smallm_fp8_qpertoken_perhead_kvpertensor_dim128_dynamic.cu",
+          "blob": "3df372702b700234aa30fe6a5661f7bdbc988322",
+          "lines": 265,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/dynamic/smallm_fp8_qpertoken_perhead_kvpertensor_dim128_dynamic_splitk_kernels.cuh",
+          "blob": "7eb108fe4b963fb225a1964d8e2a218ab4fa3e95",
+          "lines": 445,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/smallm_dim128.h",
+          "blob": "c2d3544b5e2611f2747767c505778be2b0fe0a1d",
+          "lines": 83,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/splitk_combine_kernels.cuh",
+          "blob": "936b856554ed8f51c68015a29c68547ec496e813",
+          "lines": 330,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/static/smallm_bf16_dim128_static.cu",
+          "blob": "8839411c24dbc5ce3ab01af27dab2e996a3d4cc6",
+          "lines": 218,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/static/smallm_bf16_dim128_static_splitk_kernels.cuh",
+          "blob": "f258d170dfac89d12725ce71e3c54609fa64efa0",
+          "lines": 388,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/static/smallm_fp8_qkpertoken_perhead_vperhead_dim128_static.cu",
+          "blob": "909e3b7e27f2a8aee1ebd2a93cbae68140a9c6dc",
+          "lines": 277,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/static/smallm_fp8_qkpertoken_perhead_vperhead_dim128_static_splitk_kernels.cuh",
+          "blob": "45262ee1e350b3cc14eccee2764d1442d89865d5",
+          "lines": 503,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/static/smallm_fp8_qpertoken_perhead_kvpertensor_dim128_static.cu",
+          "blob": "d3f48f486939364947614b736fcbc131207b619d",
+          "lines": 261,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/static/smallm_fp8_qpertoken_perhead_kvpertensor_dim128_static_splitk_kernels.cuh",
+          "blob": "79e854a92a8b4f5013e6ff928cad4d7d48be22f0",
+          "lines": 479,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/decode/sm90/util_kernels.cuh",
+          "blob": "fbb14375cbad6cfcb2940cf5c115850f34234493",
+          "lines": 830,
+          "role": "decode 调度/计算/合并"
+        },
+        {
+          "path": "src/attention/entry.cc",
+          "blob": "13c0eeb902389c2c871322601ad869f9b7255b08",
+          "lines": 914,
+          "role": "Attention 入口"
+        },
+        {
+          "path": "src/attention/prefill/prefill.h",
+          "blob": "b520c5cdd02a6951aacc744630dfb1ac8e2347b7",
+          "lines": 70,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/config.h",
+          "blob": "7c43b39a35c27937ad7aea304275913193906028",
+          "lines": 302,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/kernels.cuh",
+          "blob": "18adf2dcc1b47b29573342f88e23a6d15f2aeae8",
+          "lines": 3798,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/multi_stage_dim128.cu",
+          "blob": "dbd48e5826dfe4e86afa74f8b855416c053ae685",
+          "lines": 93,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/multi_stage_dim128.h",
+          "blob": "1a9dd4a9345843f79da6119ef7bd2a3dd399a209",
+          "lines": 25,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/multi_stage_with_kvcache_dim128.cu",
+          "blob": "c33e676772585edd14dd583342889c0e3389e02f",
+          "lines": 116,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/multi_stage_with_kvcache_dim128.h",
+          "blob": "084c1a01a0a9ac381ab1049a3e6296c3705154fe",
+          "lines": 27,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/prefill.cc",
+          "blob": "8cc86d380d531b373b02ce7eb606e7917e57b957",
+          "lines": 135,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_dim128.cu",
+          "blob": "e2a19675dc5d4a2bb72e9d990164c258fd0fda4a",
+          "lines": 93,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_dim128.h",
+          "blob": "99068afb5608d1e8888a6a957fbc4959ba21df2d",
+          "lines": 25,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_with_kvcache_blocksparse_fp8_dim128.cu",
+          "blob": "08612d5cbc02d3200b4c111e74d8785dd5239856",
+          "lines": 309,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_with_kvcache_blocksparse_fp8_dim128.h",
+          "blob": "c2b6abf58e45a6b55addfdd0c4695fe4f85bf2f4",
+          "lines": 38,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_with_kvcache_dim128.cu",
+          "blob": "edd36b47e2862a6c688d375fb13b53ef8964ce94",
+          "lines": 121,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_with_kvcache_dim128.h",
+          "blob": "daed1259775f090b90eafd30cf526184a80aee24",
+          "lines": 29,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_with_kvcache_fp8_dim128.cu",
+          "blob": "7863dcd22ca7c97d98fd4a09df25c1d652a1a296",
+          "lines": 252,
+          "role": "prefill 搬运/计算/配置"
+        },
+        {
+          "path": "src/attention/prefill/sm90/warp_spec_with_kvcache_fp8_dim128.h",
+          "blob": "1b4f35563eaa1a9b1ca07fac57305675705fa14c",
+          "lines": 38,
+          "role": "prefill 搬运/计算/配置"
+        }
+      ],
+      "license": {
+        "name": "MIT",
+        "path": "LICENSE.txt"
+      }
+    }
+  ]
+}

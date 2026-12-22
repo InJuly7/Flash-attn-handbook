@@ -1,0 +1,338 @@
+{
+  "basic.naive_attention": {
+    "id": "basic.naive_attention",
+    "path": "basic/naive_attention.cu",
+    "title": "Naive MHA",
+    "target": "sm_80",
+    "learned": false,
+    "prerequisites": [],
+    "knowledge_points": [
+      "QK、Softmax、PV 分为三个 kernel",
+      "S/P 写入 GMem"
+    ]
+  },
+  "basic.stable_softmax": {
+    "id": "basic.stable_softmax",
+    "path": "basic/stable_softmax.cu",
+    "title": "Stable Softmax",
+    "target": "sm_80",
+    "learned": false,
+    "prerequisites": [
+      "basic.naive_attention"
+    ],
+    "knowledge_points": [
+      "先求最大值再归一化"
+    ]
+  },
+  "basic.online_softmax": {
+    "id": "basic.online_softmax",
+    "path": "basic/online_softmax.cu",
+    "title": "Online Softmax",
+    "target": "sm_80",
+    "learned": false,
+    "prerequisites": [
+      "basic.stable_softmax"
+    ],
+    "knowledge_points": [
+      "按 tile 更新 m/l, 第二遍生成 P"
+    ]
+  },
+  "basic.online_softmax_weighted_sum": {
+    "id": "basic.online_softmax_weighted_sum",
+    "path": "basic/online_softmax_weighted_sum.cu",
+    "title": "Online Softmax + PV",
+    "target": "sm_80",
+    "learned": false,
+    "prerequisites": [
+      "basic.online_softmax"
+    ],
+    "knowledge_points": [
+      "同时重缩放分母及 O 向量, 无需保存 P"
+    ]
+  },
+  "basic.tiled_attention": {
+    "id": "basic.tiled_attention",
+    "path": "basic/tiled_attention.cu",
+    "title": "Tiled MHA",
+    "target": "sm_80",
+    "learned": false,
+    "prerequisites": [
+      "basic.online_softmax_weighted_sum"
+    ],
+    "knowledge_points": [
+      "Q tile 固定, K/V tile 滚动",
+      "非整块序列及 causal mask"
+    ]
+  },
+  "fa1.split_kv": {
+    "id": "fa1.split_kv",
+    "path": "flash-attn-v1/fa1_split_kv.cu",
+    "title": "FA1 Split-KV",
+    "target": "sm_80",
+    "learned": true,
+    "prerequisites": [
+      "basic.tiled_attention"
+    ],
+    "knowledge_points": [
+      "warp 间分割 K/V",
+      "跨 warp softmax 归约、P 写入 SMem"
+    ],
+    "cases": [
+      [
+        2,
+        2,
+        256,
+        64
+      ],
+      [
+        2,
+        2,
+        256,
+        128
+      ],
+      [
+        1,
+        1,
+        64,
+        64
+      ]
+    ]
+  },
+  "fa2.split_q_kv": {
+    "id": "fa2.split_q_kv",
+    "path": "flash-attn-v2/fa2_split_q_kv.cu",
+    "title": "FA2 Split-Q / 共享 K/V",
+    "target": "sm_80",
+    "learned": true,
+    "prerequisites": [
+      "fa1.split_kv"
+    ],
+    "knowledge_points": [
+      "warp 负责独立 Q 行",
+      "P 保存在寄存器",
+      "padding / swizzle"
+    ],
+    "cases": [
+      [
+        2,
+        2,
+        256,
+        64
+      ],
+      [
+        2,
+        2,
+        256,
+        128
+      ],
+      [
+        1,
+        1,
+        64,
+        64
+      ]
+    ]
+  },
+  "fa2.share_kv": {
+    "id": "fa2.share_kv",
+    "path": "flash-attn-v2/fa2_share_kv.cu",
+    "title": "FA2 K/V 共享存储",
+    "target": "sm_80",
+    "learned": true,
+    "prerequisites": [
+      "fa2.split_q_kv"
+    ],
+    "knowledge_points": [
+      "K/V 共享内存复用"
+    ],
+    "cases": [
+      [
+        2,
+        2,
+        256,
+        64
+      ],
+      [
+        2,
+        2,
+        256,
+        128
+      ],
+      [
+        1,
+        1,
+        128,
+        64
+      ]
+    ]
+  },
+  "fa2.share_qkv": {
+    "id": "fa2.share_qkv",
+    "path": "flash-attn-v2/fa2_share_qkv.cu",
+    "title": "FA2 Q/K/V 共享存储",
+    "target": "sm_80",
+    "learned": true,
+    "prerequisites": [
+      "fa2.share_kv"
+    ],
+    "knowledge_points": [
+      "Q 预先驻留寄存器, SMem 复用"
+    ],
+    "cases": [
+      [
+        2,
+        2,
+        256,
+        64
+      ],
+      [
+        2,
+        2,
+        256,
+        128
+      ],
+      [
+        1,
+        1,
+        128,
+        64
+      ]
+    ]
+  },
+  "fa2.share_qkv_prefetch": {
+    "id": "fa2.share_qkv_prefetch",
+    "path": "flash-attn-v2/fa2_share_qkv_prefetch.cu",
+    "title": "FA2 Q/K/V 共享 + 寄存器预取",
+    "target": "sm_80",
+    "learned": true,
+    "prerequisites": [
+      "fa2.share_qkv"
+    ],
+    "knowledge_points": [
+      "K/V ldmatrix 寄存器双缓冲"
+    ],
+    "cases": [
+      [
+        2,
+        2,
+        256,
+        64
+      ],
+      [
+        2,
+        2,
+        256,
+        128
+      ],
+      [
+        1,
+        1,
+        128,
+        64
+      ]
+    ]
+  },
+  "fa2.tiling_qk": {
+    "id": "fa2.tiling_qk",
+    "path": "flash-attn-v2/fa2_tiling_qk.cu",
+    "title": "FA2 QK head-dim 分片",
+    "target": "sm_80",
+    "learned": true,
+    "prerequisites": [
+      "fa2.split_q_kv"
+    ],
+    "knowledge_points": [
+      "Q/K 沿 head dim 分片, V 复用共享空间"
+    ],
+    "cases": [
+      [
+        2,
+        2,
+        256,
+        64
+      ],
+      [
+        2,
+        2,
+        256,
+        128
+      ],
+      [
+        1,
+        1,
+        128,
+        64
+      ]
+    ]
+  },
+  "fa2.tiling_qkv": {
+    "id": "fa2.tiling_qkv",
+    "path": "flash-attn-v2/fa2_tiling_qkv.cu",
+    "title": "FA2 Q/K/V 分片",
+    "target": "sm_80",
+    "learned": true,
+    "prerequisites": [
+      "fa2.tiling_qk"
+    ],
+    "knowledge_points": [
+      "QK、PV 分片与共享内存复用"
+    ],
+    "cases": [
+      [
+        2,
+        2,
+        256,
+        64
+      ],
+      [
+        2,
+        2,
+        256,
+        128
+      ],
+      [
+        1,
+        1,
+        128,
+        64
+      ]
+    ]
+  },
+  "fa3.wgmma_attention": {
+    "id": "fa3.wgmma_attention",
+    "path": "flash-attn-v3/fa3_wgmma_attention.cu",
+    "title": "FA3 WGMMA MHA 导学",
+    "target": "sm_90a",
+    "learned": false,
+    "prerequisites": [
+      "fa2.split_q_kv"
+    ],
+    "knowledge_points": [
+      "一个 warpgroup 的 QK/PV WGMMA",
+      "K-major 物理布局、四 lane softmax、FP32 O 累计"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2407.08608",
+      "https://docs.nvidia.com/cuda/parallel-thread-execution/"
+    ]
+  },
+  "cute.fa3_attention": {
+    "id": "cute.fa3_attention",
+    "path": "cutlass-cute/fa3/fa3_cute_attention.cu",
+    "title": "CuTe FA3 WGMMA MHA 导学",
+    "target": "sm_90a",
+    "cutlass": true,
+    "learned": false,
+    "prerequisites": [
+      "fa3.wgmma_attention"
+    ],
+    "knowledge_points": [
+      "Layout_K_INTER_Atom、TiledMMA、partition_C",
+      "CuTe operand fragment 与 warpgroup 同步 API"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/tree/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/include/cute",
+      "https://arxiv.org/abs/2407.08608"
+    ]
+  }
+}

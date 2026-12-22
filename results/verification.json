@@ -1,0 +1,682 @@
+{
+  "date": "2026-12-22",
+  "local": {
+    "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+    "device": null,
+    "lessons": [
+      {
+        "id": "basic.naive_attention",
+        "source_sha256": "14a94ab4077b8cc8395da36168a0b38075254fe7ef91838ca3b38fbcc20ac6e6",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "basic.stable_softmax",
+        "source_sha256": "9735fd46f7b2f7c717c09b8be5fd60eadcb5fa8cccabd8b735f84bb8a634835e",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "basic.online_softmax",
+        "source_sha256": "a626827b51e50c0f58656d267532de44bec6f2531f699ba766e7c00631505d04",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "basic.online_softmax_weighted_sum",
+        "source_sha256": "66b0950a0e4f45a82f86263e206ba082429210ad7ed88f381127a3511dd48fc8",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "basic.tiled_attention",
+        "source_sha256": "815b6dbcb90f6da39bbb50be10e00cc28a5e9aa752e7e68c2cf5f30821bc3ca5",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa1.split_kv",
+        "source_sha256": "3659f6bd7852a034dcbefecc6489ba4992ade529d7e058114357becd72eb8587",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa2.split_q_kv",
+        "source_sha256": "8aaf4f095090f902574660760ca56472a3760b2bda7d3e073e2912a34f213310",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa2.share_kv",
+        "source_sha256": "c8d541eba30eb6566bafbe5b032c5940c2b239cfbc6c831d4f1c335cacfbc248",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa2.share_qkv",
+        "source_sha256": "228f710c6a58c37b0e66f2f9f5e412be92ea1762b0d10caa062e4283230c3dc2",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa2.share_qkv_prefetch",
+        "source_sha256": "4ff0b52b96d33519bf8a64556808fa224cc3855b07508753cc35e97708352d1c",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa2.tiling_qk",
+        "source_sha256": "2c0464920dc82fffbd23a5ee38d6c0fffade6f540d3591402e42cc0b6b984cee",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa2.tiling_qkv",
+        "source_sha256": "c7d0227b77be4f3c08e7cc3a767a9dbee369bcd776f7a9a3c09d10bf8fc6254c",
+        "target": "sm_80",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "fa3.wgmma_attention",
+        "source_sha256": "7be4a23696bc5967d137c5610d12b616e9ed63ca482e691e200fbf2ebbcb20fd",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": []
+      },
+      {
+        "id": "cute.fa3_attention",
+        "source_sha256": "a5270a077d2cfd8bfb9e2afd818ff487148815de6016b88d668a3d4f0f524b23",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": []
+      }
+    ]
+  },
+  "h20": {
+    "sm_80": {
+      "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0\n",
+      "device": "0",
+      "lessons": [
+        {
+          "id": "basic.naive_attention",
+          "source_sha256": "14a94ab4077b8cc8395da36168a0b38075254fe7ef91838ca3b38fbcc20ac6e6",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "basic.stable_softmax",
+          "source_sha256": "9735fd46f7b2f7c717c09b8be5fd60eadcb5fa8cccabd8b735f84bb8a634835e",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "basic.online_softmax",
+          "source_sha256": "a626827b51e50c0f58656d267532de44bec6f2531f699ba766e7c00631505d04",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "basic.online_softmax_weighted_sum",
+          "source_sha256": "66b0950a0e4f45a82f86263e206ba082429210ad7ed88f381127a3511dd48fc8",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "basic.tiled_attention",
+          "source_sha256": "815b6dbcb90f6da39bbb50be10e00cc28a5e9aa752e7e68c2cf5f30821bc3ca5",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "fa1.split_kv",
+          "source_sha256": "3659f6bd7852a034dcbefecc6489ba4992ade529d7e058114357becd72eb8587",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [
+                2,
+                2,
+                256,
+                64
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                2,
+                2,
+                256,
+                128
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                1,
+                1,
+                64,
+                64
+              ],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "fa2.split_q_kv",
+          "source_sha256": "8aaf4f095090f902574660760ca56472a3760b2bda7d3e073e2912a34f213310",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [
+                2,
+                2,
+                256,
+                64
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                2,
+                2,
+                256,
+                128
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                1,
+                1,
+                64,
+                64
+              ],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "fa2.share_kv",
+          "source_sha256": "c8d541eba30eb6566bafbe5b032c5940c2b239cfbc6c831d4f1c335cacfbc248",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [
+                2,
+                2,
+                256,
+                64
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                2,
+                2,
+                256,
+                128
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                1,
+                1,
+                128,
+                64
+              ],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "fa2.share_qkv",
+          "source_sha256": "228f710c6a58c37b0e66f2f9f5e412be92ea1762b0d10caa062e4283230c3dc2",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [
+                2,
+                2,
+                256,
+                64
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                2,
+                2,
+                256,
+                128
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                1,
+                1,
+                128,
+                64
+              ],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "fa2.share_qkv_prefetch",
+          "source_sha256": "4ff0b52b96d33519bf8a64556808fa224cc3855b07508753cc35e97708352d1c",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [
+                2,
+                2,
+                256,
+                64
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                2,
+                2,
+                256,
+                128
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                1,
+                1,
+                128,
+                64
+              ],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "fa2.tiling_qk",
+          "source_sha256": "2c0464920dc82fffbd23a5ee38d6c0fffade6f540d3591402e42cc0b6b984cee",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [
+                2,
+                2,
+                256,
+                64
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                2,
+                2,
+                256,
+                128
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                1,
+                1,
+                128,
+                64
+              ],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "fa2.tiling_qkv",
+          "source_sha256": "c7d0227b77be4f3c08e7cc3a767a9dbee369bcd776f7a9a3c09d10bf8fc6254c",
+          "target": "sm_90",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [
+                2,
+                2,
+                256,
+                64
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                2,
+                2,
+                256,
+                128
+              ],
+              "status": "pass"
+            },
+            {
+              "args": [
+                1,
+                1,
+                128,
+                64
+              ],
+              "status": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    "sm_90a": {
+      "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0\n",
+      "device": "0",
+      "lessons": [
+        {
+          "id": "fa3.wgmma_attention",
+          "source_sha256": "7be4a23696bc5967d137c5610d12b616e9ed63ca482e691e200fbf2ebbcb20fd",
+          "target": "sm_90a",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [],
+              "status": "pass"
+            }
+          ]
+        },
+        {
+          "id": "cute.fa3_attention",
+          "source_sha256": "a5270a077d2cfd8bfb9e2afd818ff487148815de6016b88d668a3d4f0f524b23",
+          "target": "sm_90a",
+          "compile": "pass",
+          "runs": [
+            {
+              "args": [],
+              "status": "pass"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "old_kernel_sm80_sass": [
+    {
+      "id": "fa1.split_kv",
+      "target": "sm_80",
+      "identical_text_sections": 0,
+      "kernel_instances": 4
+    },
+    {
+      "id": "fa2.split_q_kv",
+      "target": "sm_80",
+      "identical_text_sections": 0,
+      "kernel_instances": 4
+    },
+    {
+      "id": "fa2.share_kv",
+      "target": "sm_80",
+      "identical_text_sections": 4,
+      "kernel_instances": 4
+    },
+    {
+      "id": "fa2.share_qkv",
+      "target": "sm_80",
+      "identical_text_sections": 4,
+      "kernel_instances": 4
+    },
+    {
+      "id": "fa2.share_qkv_prefetch",
+      "target": "sm_80",
+      "identical_text_sections": 4,
+      "kernel_instances": 4
+    },
+    {
+      "id": "fa2.tiling_qk",
+      "target": "sm_80",
+      "identical_text_sections": 4,
+      "kernel_instances": 4
+    },
+    {
+      "id": "fa2.tiling_qkv",
+      "target": "sm_80",
+      "identical_text_sections": 4,
+      "kernel_instances": 4
+    }
+  ],
+  "h20_style_ab": [
+    {
+      "source": "fa1_split_kv",
+      "B": 1,
+      "H": 32,
+      "N": 1024,
+      "D": 64,
+      "stage": 1,
+      "before": {
+        "median_us": 155.592002,
+        "registers": 64,
+        "static_smem": 2560,
+        "dynamic_smem": 36864,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "after": {
+        "median_us": 155.2871985,
+        "registers": 64,
+        "static_smem": 2560,
+        "dynamic_smem": 36864,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "time_change_percent": -0.19589920823823714
+    },
+    {
+      "source": "fa1_split_kv",
+      "B": 1,
+      "H": 32,
+      "N": 1024,
+      "D": 64,
+      "stage": 2,
+      "before": {
+        "median_us": 157.18559199999999,
+        "registers": 64,
+        "static_smem": 2560,
+        "dynamic_smem": 46080,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "after": {
+        "median_us": 156.847991,
+        "registers": 64,
+        "static_smem": 2560,
+        "dynamic_smem": 46080,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "time_change_percent": -0.21477859115737186
+    },
+    {
+      "source": "fa1_split_kv",
+      "B": 1,
+      "H": 32,
+      "N": 2048,
+      "D": 128,
+      "stage": 1,
+      "before": {
+        "median_us": 1156.9600100000002,
+        "registers": 77,
+        "static_smem": 2560,
+        "dynamic_smem": 61440,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "after": {
+        "median_us": 1156.70085,
+        "registers": 77,
+        "static_smem": 2560,
+        "dynamic_smem": 61440,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "time_change_percent": -0.02240008278249217
+    },
+    {
+      "source": "fa1_split_kv",
+      "B": 1,
+      "H": 32,
+      "N": 2048,
+      "D": 128,
+      "stage": 2,
+      "before": {
+        "median_us": 1234.9863650000002,
+        "registers": 80,
+        "static_smem": 2560,
+        "dynamic_smem": 78848,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "after": {
+        "median_us": 1234.981595,
+        "registers": 80,
+        "static_smem": 2560,
+        "dynamic_smem": 78848,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "time_change_percent": -0.00038623908209522995
+    },
+    {
+      "source": "fa2_split_q_kv",
+      "B": 1,
+      "H": 32,
+      "N": 1024,
+      "D": 64,
+      "stage": 1,
+      "before": {
+        "median_us": 144.52960349999998,
+        "registers": 127,
+        "static_smem": 0,
+        "dynamic_smem": 27648,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "after": {
+        "median_us": 144.44559800000002,
+        "registers": 127,
+        "static_smem": 0,
+        "dynamic_smem": 27648,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "time_change_percent": -0.05812338646591364
+    },
+    {
+      "source": "fa2_split_q_kv",
+      "B": 1,
+      "H": 32,
+      "N": 1024,
+      "D": 64,
+      "stage": 2,
+      "before": {
+        "median_us": 137.712799,
+        "registers": 121,
+        "static_smem": 0,
+        "dynamic_smem": 36864,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "after": {
+        "median_us": 137.65199449999997,
+        "registers": 121,
+        "static_smem": 0,
+        "dynamic_smem": 36864,
+        "input_hash": "c087fb6ea74c5d13"
+      },
+      "time_change_percent": -0.04415312188957854
+    },
+    {
+      "source": "fa2_split_q_kv",
+      "B": 1,
+      "H": 32,
+      "N": 2048,
+      "D": 128,
+      "stage": 1,
+      "before": {
+        "median_us": 1243.6928200000002,
+        "registers": 207,
+        "static_smem": 0,
+        "dynamic_smem": 52224,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "after": {
+        "median_us": 1243.7007449999999,
+        "registers": 207,
+        "static_smem": 0,
+        "dynamic_smem": 52224,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "time_change_percent": 0.0006372152248745877
+    },
+    {
+      "source": "fa2_split_q_kv",
+      "B": 1,
+      "H": 32,
+      "N": 2048,
+      "D": 128,
+      "stage": 2,
+      "before": {
+        "median_us": 1257.615205,
+        "registers": 168,
+        "static_smem": 0,
+        "dynamic_smem": 69632,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "after": {
+        "median_us": 1258.28481,
+        "registers": 168,
+        "static_smem": 0,
+        "dynamic_smem": 69632,
+        "input_hash": "441a7b6a9bf91ff9"
+      },
+      "time_change_percent": 0.05324402864548272
+    }
+  ],
+  "h20_program_cases": 28,
+  "fa1_fa2_stage_checks": 42
+}
