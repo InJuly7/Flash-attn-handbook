@@ -1,6 +1,6 @@
 # 学习进度
 
-已学习 7 / 14.
+已学习 7 / 15.
 
 修改课程勾选后执行 `python3 tools/handbook.py progress` 同步状态.
 
@@ -31,9 +31,10 @@
 
 </details>
 
-<details><summary>FlashAttention V3 (0/1)</summary>
+<details><summary>FlashAttention V3 (0/2)</summary>
 
 - [ ] [FA3 WGMMA MHA 导学](flash-attn-v3/fa3_wgmma_attention.cu) <!-- lesson: fa3.wgmma_attention -->
+- [ ] [FA3 FP16 / FP8 TMA WGMMA 与 Split-KV](flash-attn-v3/fa3_tma_wgmma_attention.cu) <!-- lesson: fa3.tma_wgmma_attention -->
 
 </details>
 

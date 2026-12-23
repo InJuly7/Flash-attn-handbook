@@ -6,9 +6,10 @@
 
 - [基础导学](basic/README.md) - 5 个小实验.
 - [FA1](flash-attn-v1/README.md) 和 [FA2](flash-attn-v2/README.md) - 用户已有的实现与逐线程 SVG.
-- [FA3](flash-attn-v3/README.md) - Hopper WGMMA/TMA、异步流水线和完整 MHA.
+- [FA3](flash-attn-v3/README.md) - Hopper WGMMA/TMA、异步流水线和完整 MHA；[FP16 / FP8 手写 CUDA 实测](results/handwritten/README.md).
 - [CUTLASS / CuTe](cutlass-cute/README.md) - 专用实现目录.
 - [业界源码调查](surveys/README.md) - Dao-AILab、vLLM、SGLang、Tencent.
+- [vLLM / SGLang 工业 Forward 实现](cutlass-cute/industrial/README.md) - 真实 FA2/FA3 源码、shape/dtype 调度与 A/B 验证.
 
 从 [学习顺序](LEARNING_ORDER.md) 进入, 用 [学习进度](LEARNING.md) 标记课程. [维护约定](AGENTS.md) 与 [CUDA 代码规范](CUDA_STYLE.md) 继承用户的 Handbook 学习习惯.
 

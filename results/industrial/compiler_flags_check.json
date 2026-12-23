@@ -1,0 +1,20 @@
+{
+  "build": {
+    "pairs": 224,
+    "matched": 224,
+    "missing": [],
+    "differences": []
+  },
+  "build_release": {
+    "pairs": 956,
+    "matched": 956,
+    "missing": [],
+    "differences": []
+  },
+  "native": {
+    "pairs": 286,
+    "matched": 286,
+    "missing": [],
+    "differences": []
+  }
+}

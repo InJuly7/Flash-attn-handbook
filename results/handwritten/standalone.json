@@ -1,0 +1,39 @@
+{
+  "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0\n",
+  "device": "0",
+  "lessons": [
+    {
+      "id": "fa3.tma_wgmma_attention",
+      "source_sha256": "bf5fea7d11e3ee09d6b6f87d9201dcd59d2b5d39847b8f2ef82f5d543e5409d6",
+      "target": "sm_90a",
+      "compile": "pass",
+      "runs": [
+        {
+          "args": [],
+          "status": "pass"
+        }
+      ]
+    }
+  ],
+  "reference_log": [
+    "FP16 Q=64 K=128 splits=1 max_abs=0.000264806 max_lse_abs=6.66211e-07",
+    "FP16 Q=256 K=512 splits=1 max_abs=0.000116241 max_lse_abs=5.38282e-07",
+    "FP16 Q=1 K=4096 splits=4 max_abs=3.60646e-05 max_lse_abs=6.33013e-07",
+    "E4M3 Q=64 K=128 splits=1 max_abs=0.0179191 max_lse_abs=7.15536e-05",
+    "E4M3 Q=256 K=512 splits=1 max_abs=0.00842724 max_lse_abs=8.30969e-05",
+    "E4M3 Q=1 K=4096 splits=4 max_abs=0.00295096 max_lse_abs=0.000104463"
+  ],
+  "local_exact_arch_compile": {
+    "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+    "device": null,
+    "lessons": [
+      {
+        "id": "fa3.tma_wgmma_attention",
+        "source_sha256": "bf5fea7d11e3ee09d6b6f87d9201dcd59d2b5d39847b8f2ef82f5d543e5409d6",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": []
+      }
+    ]
+  }
+}

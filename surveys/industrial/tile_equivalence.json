@@ -1,0 +1,14 @@
+{
+  "vllm": {
+    "all_choices": 2112,
+    "sm90": 576,
+    "sm8x": 1536,
+    "equal": true
+  },
+  "sglang": {
+    "all_choices": 1824,
+    "sm90": 288,
+    "sm8x": 1536,
+    "equal": true
+  }
+}

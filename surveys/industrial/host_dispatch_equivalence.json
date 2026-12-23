@@ -1,0 +1,42 @@
+[
+  {
+    "repo": "vllm",
+    "version": 2,
+    "profile": "full-source",
+    "routes": 140,
+    "same_original_styled": true,
+    "same_planned_dispatch": true
+  },
+  {
+    "repo": "vllm",
+    "version": 3,
+    "profile": "full-source",
+    "routes": 350,
+    "same_original_styled": true,
+    "same_planned_dispatch": true
+  },
+  {
+    "repo": "sglang",
+    "version": 2,
+    "profile": "full-source",
+    "routes": 132,
+    "same_original_styled": true,
+    "same_planned_dispatch": true
+  },
+  {
+    "repo": "sglang",
+    "version": 3,
+    "profile": "full-source",
+    "routes": 335,
+    "same_original_styled": true,
+    "same_planned_dispatch": true
+  },
+  {
+    "repo": "vllm",
+    "version": 3,
+    "profile": "package",
+    "routes": 27,
+    "same_original_styled": true,
+    "same_planned_dispatch": true
+  }
+]
