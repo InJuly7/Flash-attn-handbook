@@ -1,0 +1,6 @@
+// Handbook: 显式模板实例: 实际 architecture、head dimension、dtype、mask/split/paged/softcap/PackGQA 参数保留.
+// Copyright (c) 2024, Jay Shah, Ganesh Bikshandi, Ying Zhang, Vijay Thakkar, Pradeep Ramani, Tri Dao.
+// Splitting the different template instantiations to different files to speed up compilation.
+// This file is auto-generated. See "generate_kernels.py"
+
+#include "flash_fwd_hdim192_128_e4m3_paged_sm90.cu"

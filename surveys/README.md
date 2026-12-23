@@ -2,6 +2,8 @@
 
 本次先固定四个仓库的源码版本, 选出正向 MHA 的入口、mainloop、数据搬运、softmax、调度和写回路径. 已将源码 blob 与行数登记到 [sources.json](sources.json). 本地 checkout 与以后逐 PR diff 放在 codex-output/upstream/. 三个 FlashAttention 仓库使用 BSD-3-Clause, hpc-ops 使用 MIT, 许可证路径也已登记. 下述是第一轮阅读入口, 后续按实际机制重写成教学 kernel.
 
+后续完整的 vLLM / SGLang 改写实现与 shape/dtype 调度矩阵见 [工业源码调查](industrial/README.md).
+
 ## 上游版本
 
 | 仓库 | 固定 commit | 阅读方向 |

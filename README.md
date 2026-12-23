@@ -9,6 +9,7 @@
 - [FA3](flash-attn-v3/README.md) - Hopper WGMMA/TMA、异步流水线和完整 MHA.
 - [CUTLASS / CuTe](cutlass-cute/README.md) - 专用实现目录.
 - [业界源码调查](surveys/README.md) - Dao-AILab、vLLM、SGLang、Tencent.
+- [vLLM / SGLang 工业 Forward 实现](cutlass-cute/industrial/README.md) - 真实 FA2/FA3 源码、shape/dtype 调度与 A/B 验证.
 
 从 [学习顺序](LEARNING_ORDER.md) 进入, 用 [学习进度](LEARNING.md) 标记课程. [维护约定](AGENTS.md) 与 [CUDA 代码规范](CUDA_STYLE.md) 继承用户的 Handbook 学习习惯.
 

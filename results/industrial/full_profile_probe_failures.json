@@ -1,0 +1,72 @@
+[
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim96_fp16_sm80.cu",
+    "case_id": "b2-q4-k2048-h16-d96-fp16-full-num_splits-1-force_split-True",
+    "side": "baseline",
+    "profile": "full-source parallel optimization",
+    "CUDA_LAUNCH_BLOCKING": 1,
+    "exit_code": 1,
+    "error": "CUDA error: an illegal memory access was encountered"
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim96_bf16_sm80.cu",
+    "case_id": "b2-q4-k2048-h16-d96-bf16-full-num_splits-1-force_split-True",
+    "side": "baseline",
+    "profile": "full-source parallel optimization",
+    "CUDA_LAUNCH_BLOCKING": 1,
+    "exit_code": 1,
+    "error": "CUDA error: an illegal memory access was encountered"
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim128_bf16_sm80.cu",
+    "case_id": "b2-q4-k2048-h16-d128-bf16-full-num_splits-1-force_split-True",
+    "side": "baseline",
+    "profile": "full-source parallel optimization",
+    "CUDA_LAUNCH_BLOCKING": 1,
+    "exit_code": 1,
+    "error": "CUDA error: an illegal memory access was encountered"
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim32_bf16_sm80.cu",
+    "case_id": "b2-q4-k2048-h16-d32-bf16-full-num_splits-1-force_split-True",
+    "side": "baseline",
+    "profile": "full-source parallel optimization",
+    "CUDA_LAUNCH_BLOCKING": 1,
+    "exit_code": 1,
+    "error": "CUDA error: an illegal memory access was encountered"
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim64_fp16_sm80.cu",
+    "case_id": "b2-q4-k2048-h16-d64-fp16-full-num_splits-1-force_split-True",
+    "side": "baseline",
+    "profile": "full-source parallel optimization",
+    "CUDA_LAUNCH_BLOCKING": 1,
+    "exit_code": 1,
+    "error": "CUDA error: an illegal memory access was encountered"
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim64_bf16_sm80.cu",
+    "case_id": "b2-q4-k2048-h16-d64-bf16-full-num_splits-1-force_split-True",
+    "side": "baseline",
+    "profile": "full-source parallel optimization",
+    "CUDA_LAUNCH_BLOCKING": 1,
+    "exit_code": 1,
+    "error": "CUDA error: an illegal memory access was encountered"
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim128_fp16_sm80.cu",
+    "case_id": "b4-q1-k4096-h16-d128-fp16-causal-num_splits-1-force_split-True",
+    "side": "baseline",
+    "profile": "full-source parallel optimization",
+    "CUDA_LAUNCH_BLOCKING": 1,
+    "exit_code": 1,
+    "error": "CUDA error: an illegal memory access was encountered"
+  }
+]

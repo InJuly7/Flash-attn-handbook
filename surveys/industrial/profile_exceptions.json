@@ -1,0 +1,128 @@
+[
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim32_fp16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim32_fp16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim32_fp16_sm80-selected-mha",
+    "reason": "Pinned original full non-causal Split-KV build with parallel CUDA optimization reproducibly reports cudaErrorIllegalAddress on H20, including after relinking and under compute-sanitizer. The original source compiled with its existing aligned ordinary-MHA feature switches passes both split=1 and split=4 independent FP32 references. Both A/B libraries use the same selected flags. The full source and full object audit remain available.",
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim32_bf16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim32_bf16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim32_bf16_sm80-selected-mha",
+    "reason": "Full non-causal Split-KV configuration of the pinned original reports cudaErrorIllegalAddress on H20. Compile the actual aligned dense MHA specialization with existing upstream feature guards; the source tree is unchanged.",
+    "failed_cases": [
+      "b2-q4-k2048-h16-d32-bf16-full-num_splits-1-force_split-True",
+      "b2-q4-k2048-h16-d32-bf16-full-num_splits-4-force_split-True"
+    ],
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim64_fp16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim64_fp16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim64_fp16_sm80-selected-mha",
+    "reason": "Full non-causal Split-KV configuration of the pinned original reports cudaErrorIllegalAddress on H20. Compile the actual aligned dense MHA specialization with existing upstream feature guards; the source tree is unchanged.",
+    "failed_cases": [
+      "b2-q4-k2048-h16-d64-fp16-full-num_splits-1-force_split-True"
+    ],
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim64_bf16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim64_bf16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim64_bf16_sm80-selected-mha",
+    "reason": "Full non-causal Split-KV configuration of the pinned original reports cudaErrorIllegalAddress on H20. Compile the actual aligned dense MHA specialization with existing upstream feature guards; the source tree is unchanged.",
+    "failed_cases": [
+      "b2-q4-k2048-h16-d64-bf16-full-num_splits-1-force_split-True"
+    ],
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim128_fp16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim128_fp16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim128_fp16_sm80-selected-mha",
+    "reason": "Full non-causal Split-KV configuration of pinned original reports cudaErrorIllegalAddress on H20 in an isolated baseline probe with CUDA_LAUNCH_BLOCKING=1. Compile the same aligned dense/paged MHA specialization with existing upstream feature guards and without the parallel optimization flags; source tree is unchanged.",
+    "failed_cases": [
+      "b4-q1-k4096-h16-d128-fp16-causal-num_splits-1-force_split-True"
+    ],
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim96_fp16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim96_fp16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim96_fp16_sm80-selected-mha",
+    "reason": "Full non-causal Split-KV configuration of pinned original reports cudaErrorIllegalAddress on H20 in an isolated baseline probe with CUDA_LAUNCH_BLOCKING=1. Compile the same aligned dense/paged MHA specialization with existing upstream feature guards and without the parallel optimization flags; source tree is unchanged.",
+    "failed_cases": [
+      "b2-q4-k2048-h16-d96-fp16-full-num_splits-1-force_split-True"
+    ],
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim96_bf16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim96_bf16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim96_bf16_sm80-selected-mha",
+    "reason": "Full non-causal Split-KV configuration of pinned original reports cudaErrorIllegalAddress on H20 in an isolated baseline probe with CUDA_LAUNCH_BLOCKING=1. Compile the same aligned dense/paged MHA specialization with existing upstream feature guards and without the parallel optimization flags; source tree is unchanged.",
+    "failed_cases": [
+      "b2-q4-k2048-h16-d96-bf16-full-num_splits-1-force_split-True"
+    ],
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  },
+  {
+    "repo": "sglang",
+    "source": "csrc/flash_attn/src/flash_fwd_split_hdim128_bf16_sm80.cu",
+    "full_key": "fa2-flash_fwd_split_hdim128_bf16_sm80",
+    "selected_key": "fa2-flash_fwd_split_hdim128_bf16_sm80-selected-mha",
+    "reason": "Full non-causal Split-KV configuration of pinned original reports cudaErrorIllegalAddress on H20 in an isolated baseline probe with CUDA_LAUNCH_BLOCKING=1. Compile the same aligned dense/paged MHA specialization with existing upstream feature guards and without the parallel optimization flags; source tree is unchanged.",
+    "failed_cases": [
+      "b2-q4-k2048-h16-d128-bf16-full-num_splits-1-force_split-True"
+    ],
+    "disabled_features": [
+      "local",
+      "alibi",
+      "softcap",
+      "uneven_k"
+    ]
+  }
+]

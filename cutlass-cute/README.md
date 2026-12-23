@@ -6,6 +6,7 @@
 
 上游源码范围和固定 commit 见 [源码调查](../surveys/README.md).
 
+- [vLLM / SGLang 工业 Forward](industrial/README.md) - 两 fork 的真实 FA2/FA3 kernel 与调度特化.
 - [FA3 WGMMA MHA](fa3/fa3_cute_attention.cu) - 与手写 FA3 对照, 使用 CuTe 的实际 K-major Layout、TiledMMA 和 fragment.
 
 CUTLASS 头文件默认使用本机 cutlass-handbook/third-party/cutlass (commit 2e1c24eaf13927ff97cd991d1fbdd6bf242da36a), 可通过 --cutlass-path 或 CUTLASS_PATH 指定. H20 runner 同步头文件至临时目录.

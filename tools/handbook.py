@@ -1,5 +1,6 @@
 """Maintain the forward MHA course index and learning progress."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -69,6 +70,25 @@ def check(data):
         if path.startswith("basic/"):
             assert len((ROOT / path).read_text().splitlines()) <= 200, f"basic lesson too long: {id}"
     actual = {str(p.relative_to(ROOT)) for group in SECTIONS for p in (ROOT / group).rglob("*.cu")}
+    industrial_inventory = ROOT / "surveys/industrial/source_inventory.json"
+    if industrial_inventory.is_file():
+        inventory = json.loads(industrial_inventory.read_text())["repositories"]
+        industrial_cuda = set()
+        for repo in inventory:
+            for entry in repo["files"]:
+                source = ROOT / "cutlass-cute/industrial" / repo["repo"] / entry["path"]
+                assert source.is_file(), f"missing upstream source: {source}"
+                assert hashlib.sha256(source.read_bytes()).hexdigest() == entry["styled_sha256"], f"source hash drift: {source}"
+                if source.suffix == ".cu":
+                    industrial_cuda.add(str(source.relative_to(ROOT)))
+        assert industrial_cuda <= actual, "missing registered industrial CUDA source"
+        actual -= industrial_cuda
+        dispatch = json.loads((ROOT / "surveys/industrial/dispatch_inventory.json").read_text())["entries"]
+        cases = json.loads((ROOT / "surveys/industrial/dispatch_cases.json").read_text())["routes"]
+        planned = {(route["repo"], path) for route in cases for path in route["spec"]["files"]}
+        required = {(entry["repo"], entry["file"]) for entry in dispatch
+                    if not entry["aggregate_includes"] and (entry["version"] == "fa2" or entry["arch"] == "sm90")}
+        assert required <= planned, f"missing Hopper forward dispatch cases: {required - planned}"
     assert paths == actual, f"course and CUDA file mismatch: {paths ^ actual}"
     assert (ROOT / "LEARNING_ORDER.md").read_text() == order_text(lessons), "regenerate with index"
     assert LEARNING.read_text() == progress_text(lessons), "sync with progress"
