@@ -201,13 +201,54 @@ def status(state):
     )
 
 
+def handwritten(state, args):
+    gpu = remote(state, ["nvidia-smi", "--query-gpu=name,memory.used,utilization.gpu",
+                         "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.strip()
+    print(gpu, flush=True)
+    if not any("H20" in name and int(memory) < 100 and int(util) == 0
+               for name, memory, util in (row.split(",") for row in gpu.splitlines())):
+        raise SystemExit("An idle H20 is required for A/B timing.")
+    base = state["directory"]
+    directory = remote(state, ["mktemp", "-d", f"{base}/handwritten.XXXXXXXX"],
+                       capture_output=True, text=True).stdout.strip()
+    output = args.output_dir or ROOT / "codex-output/handwritten/reproduction"
+    output.mkdir(parents=True, exist_ok=True)
+    source = ROOT / "flash-attn-v3/fa3_tma_wgmma_attention.cu"
+    benchmark = TOOLS / "benchmark_handwritten.py"
+    for file in (source, benchmark):
+        remote(state, ["tee", f"{directory}/{file.name}"], input=file.read_bytes(), stdout=subprocess.DEVNULL)
+    remote_source = f"{directory}/{source.name}"
+    library = f"{directory}/fa3_cuda.so"
+    command = ["nvcc", "-DFA3_LIBRARY", "-std=c++17", "-O3", "-arch=sm_90a", "-Xptxas=-v",
+               "-Xcompiler=-fPIC", "--shared", remote_source, "-lcuda", "-o", library]
+    try:
+        compiled = remote(state, command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    except subprocess.CalledProcessError as error:
+        (output / "compile.log").write_bytes(error.stdout)
+        raise
+    (output / "compile.log").write_bytes(compiled.stdout)
+    remote(state, ["env", f"PYTHONPATH={base}", "python3", f"{directory}/{benchmark.name}", "--matrix-root", base,
+                   "--library", library, "--source", remote_source,
+                   "--output", f"{directory}/results.json", "--reps", str(args.reps), "--trace"])
+    for name, command in (
+        ("results.json", ["cat", f"{directory}/results.json"]),
+        ("resource-usage.txt", ["cuobjdump", "--dump-resource-usage", library]),
+        ("fa3.sass", ["cuobjdump", "--dump-sass", library]),
+    ):
+        result = remote(state, command, capture_output=True)
+        (output / name).write_bytes(result.stdout)
+    print(output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("stage", "start", "status", "collect"))
+    parser.add_argument("command", choices=("stage", "start", "status", "collect", "handwritten"))
     parser.add_argument("--host", default="h20")
     parser.add_argument("--container", default="song-ncu")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--native-jobs", type=int, default=0)
+    parser.add_argument("--reps", type=int, default=40)
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument(
         "--cutlass-path", type=Path, default=ROOT.parent / "cutlass-handbook/third-party/cutlass"
     )
@@ -220,6 +261,8 @@ def main():
         start(state, args)
     elif args.command == "status":
         status(state)
+    elif args.command == "handwritten":
+        handwritten(state, args)
     else:
         collect(state)
 

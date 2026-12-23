@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52647b"/></marker>
+  </defs>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; fill:#172b43 }
+    .title { font-size:25px; font-weight:700 }
+    .label { font-size:15px; font-weight:600 }
+    .small { font-size:13px }
+    .line { stroke:#52647b; stroke-width:1.7; fill:none; marker-end:url(#arrow) }
+    .box { stroke:#b5c6d8; stroke-width:1; rx:5 }
+  </style>
+  <rect width="1120" height="660" fill="#fff"/>
+  <text x="30" y="42" class="title">FA3 CUDA — TMA / WGMMA tiles (D=128)</text>
+  <text x="30" y="69" class="small">One CTA = one warpgroup (128 threads). Q tile 64 × 128, KV tile 128 × 128. All FP32 S/O fragments stay in registers.</text>
+
+  <text x="30" y="107" class="label">GMEM · BSHD</text>
+  <rect x="30" y="119" width="1060" height="44" class="box" fill="#edf4f8"/>
+  <text x="50" y="146" class="small">Q [B, Sq, H, 128]</text>
+  <text x="220" y="146" class="small">K [B, Sk, H, 128]</text>
+  <text x="410" y="146" class="small">V [B, Sk, H, 128]</text>
+  <text x="740" y="146" class="small">T0 submits TMA tensor loads</text>
+  <path d="M100 163V189" class="line"/><path d="M255 163V189" class="line"/><path d="M447 163V189" class="line"/>
+  <text x="30" y="207" class="label">SMEM · SW128 · FP16 / FP8</text>
+
+  <rect x="30" y="220" width="135" height="59" class="box" fill="#e2eefb"/>
+  <text x="43" y="242" class="label">Q tile</text><text x="43" y="264" class="small">16 / 8 KiB</text>
+  <rect x="175" y="220" width="170" height="59" class="box" fill="#e3f4ed"/>
+  <text x="188" y="242" class="label">K0 / K1</text><text x="188" y="264" class="small">32 / 16 KiB each</text>
+  <rect x="355" y="220" width="185" height="59" class="box" fill="#fcecd9"/>
+  <text x="368" y="242" class="label">V0 / V1</text><text x="368" y="264" class="small">32 / 16 KiB each</text>
+  <rect x="550" y="220" width="166" height="59" class="box" fill="#f6e4f8"/>
+  <text x="563" y="242" class="label">FP8 only: Vt</text><text x="563" y="264" class="small">16 KiB</text>
+  <text x="740" y="240" class="small">FP16 normal: 144 KiB</text>
+  <text x="740" y="261" class="small">FP16 long Prefill: 112 KiB (one V slot)</text>
+  <text x="740" y="282" class="small">FP8: 88 KiB (including Vt)</text>
+
+  <path d="M100 279V311H155" class="line"/><path d="M255 279V311H240" class="line"/>
+  <rect x="30" y="323" width="265" height="76" class="box" fill="#e2eefb"/>
+  <text x="45" y="346" class="label">QK · SS WGMMA</text>
+  <text x="45" y="367" class="small">m64n128k16 FP16 / k32 FP8</text>
+  <text x="45" y="387" class="small">R_S[64] FP32 per lane</text>
+  <path d="M295 362H328" class="line"/>
+  <rect x="333" y="323" width="254" height="76" class="box" fill="#e3f4ed"/>
+  <text x="348" y="346" class="label">Online Softmax</text>
+  <text x="348" y="367" class="small">4 lanes/row, m/l in FP32</text>
+  <text x="348" y="387" class="small">P → FP16 or E4M3 packed R_P</text>
+  <path d="M587 362H620" class="line"/>
+  <rect x="625" y="323" width="240" height="76" class="box" fill="#fcecd9"/>
+  <text x="640" y="346" class="label">PV · RS WGMMA</text>
+  <text x="640" y="367" class="small">FP16 V: MN-major</text>
+  <text x="640" y="387" class="small">FP8 Vt: K-major, PRMT</text>
+  <path d="M865 362H898" class="line"/>
+  <rect x="903" y="323" width="187" height="76" class="box" fill="#edf4f8"/>
+  <text x="917" y="346" class="label">R_O[64] / l</text><text x="917" y="367" class="small">FP32 → output</text>
+  <text x="917" y="387" class="small">or split combine</text>
+
+  <text x="30" y="449" class="label">Two-slot pipeline · K/V tile n and n+1</text>
+  <text x="30" y="486" class="small">T0 · TMA</text><text x="30" y="532" class="small">Warpgroup</text>
+  <rect x="165" y="466" width="133" height="30" class="box" fill="#e3f4ed"/><text x="177" y="486" class="small">KV0 load / wait</text>
+  <rect x="310" y="466" width="300" height="30" class="box" fill="#e3f4ed"/><text x="322" y="486" class="small">KV1 async load (while computing KV0)</text>
+  <rect x="624" y="466" width="290" height="30" class="box" fill="#e3f4ed"/><text x="636" y="486" class="small">KV0 async load (reuse of slot 0)</text>
+  <rect x="310" y="511" width="96" height="30" class="box" fill="#e2eefb"/><text x="324" y="531" class="small">QK0</text>
+  <rect x="408" y="511" width="101" height="30" class="box" fill="#e3f4ed"/><text x="419" y="531" class="small">Softmax</text>
+  <rect x="511" y="511" width="99" height="30" class="box" fill="#fcecd9"/><text x="534" y="531" class="small">PV0</text>
+  <rect x="624" y="511" width="96" height="30" class="box" fill="#e2eefb"/><text x="638" y="531" class="small">QK1</text>
+  <rect x="722" y="511" width="101" height="30" class="box" fill="#e3f4ed"/><text x="733" y="531" class="small">Softmax</text>
+  <rect x="825" y="511" width="89" height="30" class="box" fill="#fcecd9"/><text x="848" y="531" class="small">PV1</text>
+  <text x="165" y="567" class="small">mbarrier phase switches each time a slot is reused; WGMMA wait + CTA barrier release the slot.</text>
+  <text x="30" y="609" class="small">FP16 long Prefill: K has two slots, V has one independent barrier; V(n+1) is loaded after PV(n), overlapping QK(n+1).</text>
+  <text x="30" y="632" class="small">Split-KV Decode: 4 CTAs per (batch, head), each handles 8 KV tiles for Sk=4096; combine merges FP32 O and LSE.</text>
+</svg>

@@ -316,6 +316,28 @@
       "https://docs.nvidia.com/cuda/parallel-thread-execution/"
     ]
   },
+  "fa3.tma_wgmma_attention": {
+    "id": "fa3.tma_wgmma_attention",
+    "path": "flash-attn-v3/fa3_tma_wgmma_attention.cu",
+    "title": "FA3 FP16 / FP8 TMA WGMMA 与 Split-KV",
+    "target": "sm_90a",
+    "learned": false,
+    "prerequisites": [
+      "fa3.wgmma_attention"
+    ],
+    "knowledge_points": [
+      "SW128 TMA descriptor 与 mbarrier 双缓冲",
+      "FP16 MN-major PV 与 E4M3 K-major V 转置、RS P fragment",
+      "因果/完整 Prefill、Split-KV Decode 与 FP32 LSE 合并"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2407.08608",
+      "https://docs.nvidia.com/cuda/parallel-thread-execution/"
+    ],
+    "flags": [
+      "-lcuda"
+    ]
+  },
   "cute.fa3_attention": {
     "id": "cute.fa3_attention",
     "path": "cutlass-cute/fa3/fa3_cute_attention.cu",

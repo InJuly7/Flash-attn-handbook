@@ -1,0 +1,134 @@
+{
+  "source_sha256": "bf5fea7d11e3ee09d6b6f87d9201dcd59d2b5d39847b8f2ef82f5d543e5409d6",
+  "target": "sm_90a",
+  "compiler": "CUDA 12.8.93",
+  "functions": [
+    {
+      "kernel": "void fa3::fa3_tma_wgmma_kernel<__half, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, std::conditional<(sizeof (__half))==(1), __nv_bfloat16, __half>::type*, float*, float*, float*, int, int, int, int, int, float const*, float const*, float const*)",
+      "registers": 169,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 2048,
+      "dynamic_shared_bytes": 147456,
+      "static_sass_counts": {
+        "HGMMA": 16,
+        "UTMALDG": 10,
+        "PRMT": 0,
+        "SYNCS": 10,
+        "QGMMA": 0
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_tma_wgmma_kernel<__half, false, false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, std::conditional<(sizeof (__half))==(1), __nv_bfloat16, __half>::type*, float*, float*, float*, int, int, int, int, int, float const*, float const*, float const*)",
+      "registers": 156,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 2048,
+      "dynamic_shared_bytes": 114688,
+      "static_sass_counts": {
+        "HGMMA": 16,
+        "UTMALDG": 10,
+        "PRMT": 0,
+        "SYNCS": 15,
+        "QGMMA": 0
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_tma_wgmma_kernel<__half, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, std::conditional<(sizeof (__half))==(1), __nv_bfloat16, __half>::type*, float*, float*, float*, int, int, int, int, int, float const*, float const*, float const*)",
+      "registers": 171,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 2048,
+      "dynamic_shared_bytes": 147456,
+      "static_sass_counts": {
+        "HGMMA": 16,
+        "UTMALDG": 10,
+        "PRMT": 0,
+        "SYNCS": 10,
+        "QGMMA": 0
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_split_combine<__half>(float const*, float const*, __half*, float*, int, int, int, int)",
+      "registers": 32,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 1024,
+      "dynamic_shared_bytes": 0,
+      "static_sass_counts": {
+        "HGMMA": 0,
+        "UTMALDG": 0,
+        "PRMT": 0,
+        "SYNCS": 0,
+        "QGMMA": 0
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_tma_wgmma_kernel<__half, true, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, std::conditional<(sizeof (__half))==(1), __nv_bfloat16, __half>::type*, float*, float*, float*, int, int, int, int, int, float const*, float const*, float const*)",
+      "registers": 169,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 2048,
+      "dynamic_shared_bytes": 147456,
+      "static_sass_counts": {
+        "HGMMA": 16,
+        "UTMALDG": 10,
+        "PRMT": 0,
+        "SYNCS": 10,
+        "QGMMA": 0
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_tma_wgmma_kernel<__nv_fp8_e4m3, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, std::conditional<(sizeof (__nv_fp8_e4m3))==(1), __nv_bfloat16, __half>::type*, float*, float*, float*, int, int, int, int, int, float const*, float const*, float const*)",
+      "registers": 234,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 2048,
+      "dynamic_shared_bytes": 90112,
+      "static_sass_counts": {
+        "HGMMA": 0,
+        "UTMALDG": 5,
+        "PRMT": 80,
+        "SYNCS": 10,
+        "QGMMA": 8
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_tma_wgmma_kernel<__nv_fp8_e4m3, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, std::conditional<(sizeof (__nv_fp8_e4m3))==(1), __nv_bfloat16, __half>::type*, float*, float*, float*, int, int, int, int, int, float const*, float const*, float const*)",
+      "registers": 238,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 2048,
+      "dynamic_shared_bytes": 90112,
+      "static_sass_counts": {
+        "HGMMA": 0,
+        "UTMALDG": 5,
+        "PRMT": 80,
+        "SYNCS": 10,
+        "QGMMA": 8
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_split_combine<__nv_bfloat16>(float const*, float const*, __nv_bfloat16*, float*, int, int, int, int)",
+      "registers": 32,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 1024,
+      "dynamic_shared_bytes": 0,
+      "static_sass_counts": {
+        "HGMMA": 0,
+        "UTMALDG": 0,
+        "PRMT": 0,
+        "SYNCS": 0,
+        "QGMMA": 0
+      }
+    },
+    {
+      "kernel": "void fa3::fa3_tma_wgmma_kernel<__nv_fp8_e4m3, true, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, std::conditional<(sizeof (__nv_fp8_e4m3))==(1), __nv_bfloat16, __half>::type*, float*, float*, float*, int, int, int, int, int, float const*, float const*, float const*)",
+      "registers": 234,
+      "stack_bytes": 0,
+      "cuobjdump_shared_bytes": 2048,
+      "dynamic_shared_bytes": 90112,
+      "static_sass_counts": {
+        "HGMMA": 0,
+        "UTMALDG": 5,
+        "PRMT": 80,
+        "SYNCS": 10,
+        "QGMMA": 8
+      }
+    }
+  ],
+  "ptxas_spills": 0
+}

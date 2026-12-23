@@ -40,6 +40,9 @@
 13. [FA3 WGMMA MHA 导学](flash-attn-v3/fa3_wgmma_attention.cu) - `sm_90a`
    - 一个 warpgroup 的 QK/PV WGMMA; K-major 物理布局、四 lane softmax、FP32 O 累计
    - 先修 [FA2 Split-Q / 共享 K/V](flash-attn-v2/fa2_split_q_kv.cu)
-14. [CuTe FA3 WGMMA MHA 导学](cutlass-cute/fa3/fa3_cute_attention.cu) - `sm_90a`
+14. [FA3 FP16 / FP8 TMA WGMMA 与 Split-KV](flash-attn-v3/fa3_tma_wgmma_attention.cu) - `sm_90a`
+   - SW128 TMA descriptor 与 mbarrier 双缓冲; FP16 MN-major PV 与 E4M3 K-major V 转置、RS P fragment; 因果/完整 Prefill、Split-KV Decode 与 FP32 LSE 合并
+   - 先修 [FA3 WGMMA MHA 导学](flash-attn-v3/fa3_wgmma_attention.cu)
+15. [CuTe FA3 WGMMA MHA 导学](cutlass-cute/fa3/fa3_cute_attention.cu) - `sm_90a`
    - Layout_K_INTER_Atom、TiledMMA、partition_C; CuTe operand fragment 与 warpgroup 同步 API
    - 先修 [FA3 WGMMA MHA 导学](flash-attn-v3/fa3_wgmma_attention.cu)

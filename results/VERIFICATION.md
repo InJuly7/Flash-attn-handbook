@@ -47,3 +47,7 @@
 - tools/handbook.py check 验证 14 个稳定 ID、路径、学习顺序、索引和学习状态.
 
 源文件 SHA-256、编译目标、各次运行状态及 A/B 结果见 [verification.json](verification.json). 原始日志位于 codex-output/verification/.
+
+## 2026-12-23 FA3 FP16 / FP8
+
+新增 1 个 sm_90a 独立 CUDA 课程，H20 编译及 CPU double reference 六个负载全部通过。真实 vLLM / SGLang FA3 固定 shape A/B 结果、资源和复现命令见 [手写 FA3 实测](handwritten/README.md)。
