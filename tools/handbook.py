@@ -65,6 +65,8 @@ def check(data):
         assert path.split("/")[0] in SECTIONS and (ROOT / path).is_file(), f"invalid path: {path}"
         assert lesson["target"] in {"sm_80", "sm_90", "sm_90a"}, f"invalid architecture: {id}"
         assert isinstance(lesson["learned"], bool) and lesson["knowledge_points"], f"invalid metadata: {id}"
+        for dep in lesson.get("dependencies", []):
+            assert dep.split("/")[0] in SECTIONS and (ROOT / dep).is_file(), f"invalid dependency: {dep}"
         ids.add(id)
         paths.add(path)
         if path.startswith("basic/"):

@@ -43,6 +43,15 @@
 14. [FA3 FP16 / FP8 TMA WGMMA 与 Split-KV](flash-attn-v3/fa3_tma_wgmma_attention.cu) - `sm_90a`
    - SW128 TMA descriptor 与 mbarrier 双缓冲; FP16 MN-major PV 与 E4M3 K-major V 转置、RS P fragment; 因果/完整 Prefill、Split-KV Decode 与 FP32 LSE 合并
    - 先修 [FA3 WGMMA MHA 导学](flash-attn-v3/fa3_wgmma_attention.cu)
-15. [CuTe FA3 WGMMA MHA 导学](cutlass-cute/fa3/fa3_cute_attention.cu) - `sm_90a`
+15. [FA3 D64 SS PV 与 Intra-WG overlap](flash-attn-v3/fa3_intra_overlap_attention.cu) - `sm_90a`
+   - 双 P slot，QK(n) 与 PV(n-1) 两组异步 WGMMA; wait_group 1 后运行 online softmax，wait_group 0 后 rescale O; D64 与 Bc64 的 SS PV fragment 及 TMA slot
+   - 先修 [FA3 FP16 / FP8 TMA WGMMA 与 Split-KV](flash-attn-v3/fa3_tma_wgmma_attention.cu)
+16. [FA3 Warp Specialization 与 KV Cache 调度](flash-attn-v3/fa3_ws_attention.cu) - `sm_90a`
+   - Producer/consumer、setmaxnreg、K/V full-empty mbarrier; 双 consumer warpgroup 的 QK/PV ping-pong；static/dynamic persistent scheduler; ragged cu_seqlens、paged TMA/cp.async gather、append KV、Small-M Decode 与 Split-KV combine; causal/local/softcap mask、FP16/E4M3 输入与独立 CPU reference; FP8 V row-major producer 转置与 col-major TMA 直接搬运
+   - 先修 [FA3 D64 SS PV 与 Intra-WG overlap](flash-attn-v3/fa3_intra_overlap_attention.cu)
+17. [FA3 Cluster TMA multicast 与 TMA epilogue](flash-attn-v3/fa3_cluster_attention.cu) - `sm_90a`
+   - 相邻两个 CTA 的 K/V TMA multicast 与 cluster barrier; RS/SS PV 比较及 P shared scratch; SW128 O staging 与 TMA store；GMMA descriptor start address 字段
+   - 先修 [FA3 Warp Specialization 与 KV Cache 调度](flash-attn-v3/fa3_ws_attention.cu)
+18. [CuTe FA3 WGMMA MHA 导学](cutlass-cute/fa3/fa3_cute_attention.cu) - `sm_90a`
    - Layout_K_INTER_Atom、TiledMMA、partition_C; CuTe operand fragment 与 warpgroup 同步 API
    - 先修 [FA3 WGMMA MHA 导学](flash-attn-v3/fa3_wgmma_attention.cu)

@@ -240,9 +240,57 @@ def handwritten(state, args):
     print(output)
 
 
+def strategies(state, args):
+    gpu = remote(state, ["nvidia-smi", "--query-gpu=name,memory.used,utilization.gpu",
+                         "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.strip()
+    print(gpu, flush=True)
+    if not any("H20" in name and int(memory) < 100 and int(util) == 0
+               for name, memory, util in (row.split(",") for row in gpu.splitlines())):
+        raise SystemExit("An idle H20 is required for A/B timing.")
+    base = state["directory"]
+    directory = remote(state, ["mktemp", "-d", f"{base}/strategies.XXXXXXXX"],
+                       capture_output=True, text=True).stdout.strip()
+    output = args.output_dir or ROOT / "codex-output/strategies/reproduction"
+    output.mkdir(parents=True, exist_ok=True)
+    lesson_dir = ROOT / "flash-attn-v3"
+    experiments = [
+        ("intra", "fa3_intra_overlap_attention.cu", "benchmark_intra.py"),
+        ("ws", "fa3_ws_attention.cu", "benchmark_ws.py"),
+        ("cluster", "fa3_cluster_attention.cu", "benchmark_cluster.py"),
+    ]
+    files = [lesson_dir / name for _, name, _ in experiments]
+    files += [lesson_dir / name for name in ("fa3_hopper_primitives.cuh", "fa3_ws_math.cuh", "fa3_strategy_test_support.cuh")]
+    files += [TOOLS / "benchmark_handwritten.py", *(TOOLS / script for _, _, script in experiments)]
+    for file in files:
+        remote(state, ["tee", f"{directory}/{file.name}"], input=file.read_bytes(), stdout=subprocess.DEVNULL)
+    for name, source, script in experiments:
+        source_path = f"{directory}/{source}"
+        library = f"{directory}/{name}.so"
+        compile_command = ["nvcc", "-DFA3_LIBRARY", "-std=c++17", "-O3", "-arch=sm_90a", "-Xptxas=-v",
+                           "-Xcompiler=-fPIC", "--shared", source_path, "-lcuda", "-o", library]
+        try:
+            compiled = remote(state, compile_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        except subprocess.CalledProcessError as error:
+            (output / f"{name}-compile.log").write_bytes(error.stdout)
+            raise
+        (output / f"{name}-compile.log").write_bytes(compiled.stdout)
+        result_path = f"{directory}/{name}.json"
+        remote(state, ["env", f"PYTHONPATH={base}", "python3", f"{directory}/{script}",
+                       "--matrix-root", base, "--library", library, "--source", source_path,
+                       "--output", result_path, "--reps", str(args.reps), "--trace"])
+        for suffix, command in (
+            (".json", ["cat", result_path]),
+            ("-resources.txt", ["cuobjdump", "--dump-resource-usage", library]),
+            (".sass", ["cuobjdump", "--dump-sass", library]),
+        ):
+            result = remote(state, command, capture_output=True)
+            (output / f"{name}{suffix}").write_bytes(result.stdout)
+    print(output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("stage", "start", "status", "collect", "handwritten"))
+    parser.add_argument("command", choices=("stage", "start", "status", "collect", "handwritten", "strategies"))
     parser.add_argument("--host", default="h20")
     parser.add_argument("--container", default="song-ncu")
     parser.add_argument("--jobs", type=int, default=8)
@@ -263,6 +311,8 @@ def main():
         status(state)
     elif args.command == "handwritten":
         handwritten(state, args)
+    elif args.command == "strategies":
+        strategies(state, args)
     else:
         collect(state)
 
