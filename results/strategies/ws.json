@@ -1,0 +1,2764 @@
+{
+  "device": "NVIDIA H20-3e",
+  "cuda_version": "12.8",
+  "source_sha256": "2a5d96e5e5c953381e020eef2f2c31a6915080bd575273c31958e4d474dac179",
+  "header_sha256": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+  "math_sha256": "dd78c6c86f41ab6eedb6be149f572f7c38be93370d9b366b1269cc06fd22cd5f",
+  "library_sha256": "4d2dbb95bcbe192703730c92a7b5c03b9cb5ed724caade55103b97542c9025ab",
+  "graph_reps": 20,
+  "cases": [
+    {
+      "strategy": "dense",
+      "case": {
+        "id": "b9-q256-k512-h16-d128-fp16-full-num_splits-1",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 9,
+        "seqlen_q": 256,
+        "seqlen_k": 512,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "fp16",
+        "causal": false,
+        "versions": [
+          3
+        ],
+        "num_splits": 1
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b9-q256-k512-h16-d128-fp16-full-num_splits-1",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_fp16_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b9-q256-k512-h16-d128-fp16-full-num_splits-1",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_fp16_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": false,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.00023889541625976562,
+            "rmse": 1.9957826225436293e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 4.926719157083426e-07,
+            "finite": true
+          },
+          "samples_us": [
+            107.67359733581543,
+            105.54080009460449,
+            105.56000471115112,
+            105.43839931488037,
+            105.54879903793335,
+            105.41119575500488,
+            105.42399883270264,
+            105.52480220794678,
+            105.44480085372925
+          ],
+          "median_us": 105.52480220794678,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, true, false, false, 1>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, true, false, false, 1>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.00023889541625976562,
+            "rmse": 2.0024956029374152e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 4.904446768705384e-07,
+            "finite": true
+          },
+          "samples_us": [
+            85.46079993247986,
+            84.07359719276428,
+            83.97120237350464,
+            83.95360112190247,
+            83.91039967536926,
+            84.05280113220215,
+            83.98399949073792,
+            84.01600122451782,
+            84.01280045509338
+          ],
+          "median_us": 84.01280045509338,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<176>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<176> >, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, false, false, false>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<176>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<176> >, cute::tuple<cute::C<2>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, false, false, false>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.00023889541625976562,
+            "rmse": 1.9981429431936704e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 3.994542794316658e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            99.19520020484924,
+            98.53600263595581,
+            98.68639707565308,
+            98.66880178451538,
+            98.48160147666931,
+            98.40319752693176,
+            98.78559708595276,
+            98.7392008304596,
+            98.45920205116272
+          ],
+          "median_us": 98.66880178451538,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__half, 2, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.00023889541625976562,
+            "rmse": 1.9981429431936704e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 3.994542794316658e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            95.95360159873962,
+            95.43840289115906,
+            95.47359943389893,
+            95.42239904403687,
+            95.42880058288574,
+            95.34239768981934,
+            95.35840153694153,
+            95.45760154724121,
+            95.40960192680359
+          ],
+          "median_us": 95.42880058288574,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__half, 2, false, false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "ragged",
+      "case": {
+        "id": "b4-q257-k384-h6-d128-fp16-causal-num_splits-1-varlen-True",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_varlen_output"
+        ],
+        "batch": 4,
+        "seqlen_q": 257,
+        "seqlen_k": 384,
+        "heads": 6,
+        "heads_kv": 6,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "fp16",
+        "causal": true,
+        "versions": [
+          2,
+          3
+        ],
+        "num_splits": 1,
+        "varlen": true
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b4-q257-k384-h6-d128-fp16-causal-num_splits-1-varlen-True",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_fp16_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b4-q257-k384-h6-d128-fp16-causal-num_splits-1-varlen-True",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_fp16_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.0003179311752319336,
+            "rmse": 3.127144373138435e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 4.5491751166082395e-07,
+            "finite": true
+          },
+          "samples_us": [
+            24.991999566555023,
+            22.763200104236603,
+            22.723199427127838,
+            22.840000689029694,
+            22.71679937839508,
+            22.702400386333466,
+            22.728000581264496,
+            22.66879975795746,
+            22.703999280929565
+          ],
+          "median_us": 22.723199427127838,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, false, false, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, false, false, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.0003179311752319336,
+            "rmse": 3.127144373138435e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 4.5491751166082395e-07,
+            "finite": true
+          },
+          "samples_us": [
+            24.265600740909576,
+            22.23680019378662,
+            22.24159985780716,
+            22.195200622081757,
+            22.411200404167175,
+            22.21119999885559,
+            22.230400145053864,
+            22.1903994679451,
+            22.251200675964355
+          ],
+          "median_us": 22.23680019378662,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, true, true, true, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, false, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, true, true, true, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, false, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.0003179311752319336,
+            "rmse": 3.135879524052143e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.715638570156443e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            30.478399991989136,
+            29.097598791122437,
+            29.232001304626465,
+            29.145601391792297,
+            29.24480140209198,
+            29.10880148410797,
+            29.132801294326782,
+            29.08479869365692,
+            29.172798991203308
+          ],
+          "median_us": 29.145601391792297,
+          "kernels": [
+            "fa3_ws::prepare_tasks(fa3_ws::Params, int)",
+            "void fa3_ws::fa3_ws_kernel<__half, 2, true, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.0003179311752319336,
+            "rmse": 3.135879524052143e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.715638570156443e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            28.465598821640015,
+            28.036800026893616,
+            27.775999903678894,
+            27.72960066795349,
+            27.68000066280365,
+            27.68000066280365,
+            27.745598554611206,
+            27.73599922657013,
+            28.02720069885254
+          ],
+          "median_us": 27.745598554611206,
+          "kernels": [
+            "fa3_ws::prepare_tasks(fa3_ws::Params, int)",
+            "void fa3_ws::fa3_ws_kernel<__half, 2, true, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "paged_tma",
+      "case": {
+        "id": "b2-q4-k1024-h16-d128-fp16-causal-num_splits-4-page_size-128",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_kvcache",
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 2,
+        "seqlen_q": 4,
+        "seqlen_k": 1024,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "fp16",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 4,
+        "page_size": 128,
+        "softcap": 0.0
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b2-q4-k1024-h16-d128-fp16-causal-num_splits-4-page_size-128",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b2-q4-k1024-h16-d128-fp16-causal-num_splits-4-page_size-128",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 7.8544020652771e-05,
+            "rmse": 1.4301905139291193e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 4.805480102731963e-07,
+            "finite": true
+          },
+          "samples_us": [
+            23.132799565792084,
+            20.244799554347992,
+            19.739200174808502,
+            20.520000159740448,
+            19.646400213241577,
+            20.11200040578842,
+            19.670400023460388,
+            20.084799826145172,
+            19.673599302768707
+          ],
+          "median_us": 20.084799826145172,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 7.8544020652771e-05,
+            "rmse": 1.4301905139291193e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 4.805480102731963e-07,
+            "finite": true
+          },
+          "samples_us": [
+            31.028801202774048,
+            28.255999088287354,
+            28.123199939727783,
+            28.26400101184845,
+            28.071999549865723,
+            28.26400101184845,
+            28.1360000371933,
+            28.29119861125946,
+            28.142398595809937
+          ],
+          "median_us": 28.255999088287354,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 7.46697187423706e-05,
+            "rmse": 1.4075498256715946e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.424026147058612e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            23.024000227451324,
+            21.777600049972534,
+            21.700799465179443,
+            21.73279970884323,
+            21.750399470329285,
+            21.692800521850586,
+            21.704000234603882,
+            21.723200380802155,
+            21.84160053730011
+          ],
+          "median_us": 21.73279970884323,
+          "kernels": [
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 7.46697187423706e-05,
+            "rmse": 1.4075498256715946e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.424026147058612e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            22.468799352645874,
+            21.508799493312836,
+            21.63359969854355,
+            21.430400013923645,
+            21.615999937057495,
+            21.433599293231964,
+            21.595199406147003,
+            21.481600403785706,
+            21.796800196170807
+          ],
+          "median_us": 21.595199406147003,
+          "kernels": [
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "paged_gather",
+      "case": {
+        "id": "b4-q1-k4096-h16-d128-fp16-causal-num_splits-4-page_size-1-force_split-True",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_kvcache"
+        ],
+        "batch": 4,
+        "seqlen_q": 1,
+        "seqlen_k": 4096,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "fp16",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 4,
+        "page_size": 1,
+        "force_split": true
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b4-q1-k4096-h16-d128-fp16-causal-num_splits-4-page_size-1-force_split-True",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b4-q1-k4096-h16-d128-fp16-causal-num_splits-4-page_size-1-force_split-True",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 3.645569086074829e-05,
+            "rmse": 7.281109446921619e-06,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.9073486328125e-06,
+            "rmse": 6.63729224470444e-07,
+            "finite": true
+          },
+          "samples_us": [
+            102.28159427642822,
+            99.41279888153076,
+            99.1424024105072,
+            99.30559992790222,
+            99.1375982761383,
+            99.19520020484924,
+            99.12480115890503,
+            99.28479790687561,
+            99.20960068702698
+          ],
+          "median_us": 99.20960068702698,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 3.645569086074829e-05,
+            "rmse": 7.281109446921619e-06,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.9073486328125e-06,
+            "rmse": 6.63729224470444e-07,
+            "finite": true
+          },
+          "samples_us": [
+            163.4943962097168,
+            161.08479499816895,
+            161.0975980758667,
+            161.00000143051147,
+            161.08640432357788,
+            161.13439798355103,
+            161.05600595474243,
+            161.02399826049805,
+            161.09280586242676
+          ],
+          "median_us": 161.08640432357788,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 3.5181641578674316e-05,
+            "rmse": 7.135335181374103e-06,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 4.460403317807504e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            237.96160221099854,
+            236.22560501098633,
+            235.87839603424072,
+            236.6368055343628,
+            236.20638847351074,
+            235.7952117919922,
+            235.52639484405518,
+            236.00480556488037,
+            236.2191915512085
+          ],
+          "median_us": 236.20638847351074,
+          "kernels": [
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 3.5181641578674316e-05,
+            "rmse": 7.135335181374103e-06,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 4.460403317807504e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            237.36319541931152,
+            236.13760471343994,
+            236.02240085601807,
+            235.62560081481934,
+            236.05279922485352,
+            235.80000400543213,
+            236.16960048675537,
+            236.5504026412964,
+            235.79039573669434
+          ],
+          "median_us": 236.05279922485352,
+          "kernels": [
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "smallm_paged",
+          "output": {
+            "max_abs": 3.5181641578674316e-05,
+            "rmse": 7.135335181374103e-06,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 4.460403317807504e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            285.0624084472656,
+            284.1856002807617,
+            284.46879386901855,
+            284.8720073699951,
+            284.2400074005127,
+            284.6368074417114,
+            284.0991973876953,
+            284.4048023223877,
+            284.1759920120239
+          ],
+          "median_us": 284.4048023223877,
+          "kernels": [
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_paged_smallm_kernel<__half>(CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "local",
+      "case": {
+        "id": "b4-q113-k203-h6-d128-fp16-full-num_splits-1-window_left-64-window_right-32",
+        "source": [
+          "both:tests/test_flash_attn.py:test_flash_attn_output",
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 4,
+        "seqlen_q": 113,
+        "seqlen_k": 203,
+        "heads": 6,
+        "heads_kv": 6,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "fp16",
+        "causal": false,
+        "versions": [
+          2,
+          3
+        ],
+        "num_splits": 1,
+        "window_left": 64,
+        "window_right": 32
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b4-q113-k203-h6-d128-fp16-full-num_splits-1-window_left-64-window_right-32",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_fp16_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b4-q113-k203-h6-d128-fp16-full-num_splits-1-window_left-64-window_right-32",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_fp16_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": false,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.00038361549377441406,
+            "rmse": 4.43432763859164e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 4.050612290029676e-07,
+            "finite": true
+          },
+          "samples_us": [
+            18.967999517917633,
+            18.272000551223755,
+            18.28159987926483,
+            18.23039948940277,
+            18.28639954328537,
+            18.251200020313263,
+            18.222400546073914,
+            18.241600692272186,
+            18.20479929447174
+          ],
+          "median_us": 18.251200020313263,
+          "kernels": [
+            "Memset (Device)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, true, false, false, 1>, flash::DynamicPersistentTileScheduler<256, 128, false, true, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, true, false, false, 1>, flash::DynamicPersistentTileScheduler<256, 128, false, true, true> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.00038361549377441406,
+            "rmse": 4.441587225301191e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 4.0037707549345214e-07,
+            "finite": true
+          },
+          "samples_us": [
+            18.270400166511536,
+            17.96959936618805,
+            17.921599745750427,
+            18.091200292110443,
+            17.958399653434753,
+            17.934399843215942,
+            17.9407998919487,
+            18.02240014076233,
+            17.955200374126434
+          ],
+          "median_us": 17.958399653434753,
+          "kernels": [
+            "Memset (Device)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, false, false, false>, flash::DynamicPersistentTileScheduler<256, 32, false, false, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, false, false, false, false>, flash::DynamicPersistentTileScheduler<256, 32, false, false, true> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.00038361549377441406,
+            "rmse": 4.4431581045500934e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.3380106856384373e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            16.342400014400482,
+            15.740799903869629,
+            15.750400722026825,
+            15.734399855136871,
+            15.76319932937622,
+            15.726399421691895,
+            15.715199708938599,
+            15.708799660205841,
+            15.73600023984909
+          ],
+          "median_us": 15.73600023984909,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.00038361549377441406,
+            "rmse": 4.4431581045500934e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.3380106856384373e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            16.152000427246094,
+            15.76479971408844,
+            15.76479971408844,
+            15.724800527095795,
+            15.755200386047363,
+            15.705600380897522,
+            15.748800337314606,
+            15.71040004491806,
+            15.740799903869629
+          ],
+          "median_us": 15.748800337314606,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "append",
+      "case": {
+        "id": "b2-q4-k1024-h8-d128-fp16-causal-num_splits-4-page_size-128-append_kv-4",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_kvcache"
+        ],
+        "batch": 2,
+        "seqlen_q": 4,
+        "seqlen_k": 1024,
+        "heads": 8,
+        "heads_kv": 8,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "fp16",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 4,
+        "page_size": 128,
+        "append_kv": 4
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b2-q4-k1024-h8-d128-fp16-causal-num_splits-4-page_size-128-append_kv-4",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_sm90-append",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b2-q4-k1024-h8-d128-fp16-causal-num_splits-4-page_size-128-append_kv-4",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_sm90-append",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 7.446110248565674e-05,
+            "rmse": 1.4139597624307498e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 5.364418029785156e-07,
+            "finite": true
+          },
+          "cache_equal": true,
+          "samples_us": [
+            19.577600061893463,
+            17.716799676418304,
+            17.64799952507019,
+            17.759999632835388,
+            17.638400197029114,
+            17.691199481487274,
+            17.64959990978241,
+            17.720000445842743,
+            17.604799568653107
+          ],
+          "median_us": 17.691199481487274,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, true, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, true, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 7.446110248565674e-05,
+            "rmse": 1.4139597624307498e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 5.364418029785156e-07,
+            "finite": true
+          },
+          "cache_equal": true,
+          "samples_us": [
+            22.230400145053864,
+            20.656000077724457,
+            20.659199357032776,
+            20.660799741744995,
+            20.8639994263649,
+            20.684799551963806,
+            20.694400370121002,
+            20.636799931526184,
+            20.667199790477753
+          ],
+          "median_us": 20.667199790477753,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, true, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, false, true, true, true, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 7.350742816925049e-05,
+            "rmse": 1.4048443517822307e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.8628223819614504e-07,
+            "finite": true
+          },
+          "cache_equal": true,
+          "correctness_pass": true,
+          "samples_us": [
+            16.260799765586853,
+            15.083199739456177,
+            15.038399398326874,
+            15.04800021648407,
+            15.063999593257904,
+            15.308800339698792,
+            15.251199901103973,
+            15.065599977970123,
+            15.028800070285797
+          ],
+          "median_us": 15.065599977970123,
+          "kernels": [
+            "void fa3_ws::append_kv<__half>(fa3_ws::Params)",
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 7.350742816925049e-05,
+            "rmse": 1.4048443517822307e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.8628223819614504e-07,
+            "finite": true
+          },
+          "cache_equal": true,
+          "correctness_pass": true,
+          "samples_us": [
+            15.875199437141418,
+            15.024000406265259,
+            15.01920074224472,
+            15.184000134468079,
+            15.009599924087524,
+            15.15199989080429,
+            15.2319997549057,
+            15.307199954986572,
+            15.035200119018555
+          ],
+          "median_us": 15.15199989080429,
+          "kernels": [
+            "void fa3_ws::append_kv<__half>(fa3_ws::Params)",
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "softcap",
+      "case": {
+        "id": "b2-q4-k1024-h16-d128-fp16-causal-num_splits-4-page_size-128-softcap-50.0",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_kvcache",
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 2,
+        "seqlen_q": 4,
+        "seqlen_k": 1024,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "fp16",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 4,
+        "page_size": 128,
+        "softcap": 50.0
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b2-q4-k1024-h16-d128-fp16-causal-num_splits-4-page_size-128-softcap-50.0",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_softcap_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_softcap_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_softcap_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": true,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b2-q4-k1024-h16-d128-fp16-causal-num_splits-4-page_size-128-softcap-50.0",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_fp16_paged_split_softcap_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_softcap_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_fp16_paged_split_softcap_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": true,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 8.249282836914062e-05,
+            "rmse": 1.4485926840279717e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.9073486328125e-06,
+            "rmse": 6.951036084501538e-07,
+            "finite": true
+          },
+          "samples_us": [
+            22.580799460411072,
+            20.633600652217865,
+            20.535999536514282,
+            20.630399882793427,
+            20.494399964809418,
+            20.62399983406067,
+            20.64639925956726,
+            20.5375999212265,
+            20.497600734233856
+          ],
+          "median_us": 20.62399983406067,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 8.249282836914062e-05,
+            "rmse": 1.4485926840279717e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.9073486328125e-06,
+            "rmse": 6.951036084501538e-07,
+            "finite": true
+          },
+          "samples_us": [
+            29.867199063301086,
+            28.406399488449097,
+            28.412801027297974,
+            28.382399678230286,
+            28.39359939098358,
+            28.407999873161316,
+            28.42719852924347,
+            28.356799483299255,
+            28.37119996547699
+          ],
+          "median_us": 28.406399488449097,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::half_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::half_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 256, true, true, true, false>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, true, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 7.325410842895508e-05,
+            "rmse": 1.4238619769457728e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 2.384185791015625e-06,
+            "rmse": 7.598131332997582e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            25.71200132369995,
+            24.88960027694702,
+            24.86879974603653,
+            24.937599897384644,
+            24.860799312591553,
+            24.883200228214264,
+            24.833600223064423,
+            24.961599707603455,
+            24.88960027694702
+          ],
+          "median_us": 24.88960027694702,
+          "kernels": [
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 7.325410842895508e-05,
+            "rmse": 1.4238619769457728e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 2.384185791015625e-06,
+            "rmse": 7.598131332997582e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            25.436800718307495,
+            24.81279969215393,
+            24.8416006565094,
+            24.767999351024628,
+            24.86719936132431,
+            24.782399833202362,
+            24.886399507522583,
+            24.774399399757385,
+            24.86560046672821
+          ],
+          "median_us": 24.8416006565094,
+          "kernels": [
+            "void fa3_ws::combine<__half>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "dense",
+      "case": {
+        "id": "b9-q256-k512-h16-d128-e4m3-full-num_splits-1",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 9,
+        "seqlen_q": 256,
+        "seqlen_k": 512,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "e4m3",
+        "causal": false,
+        "versions": [
+          3
+        ],
+        "num_splits": 1
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b9-q256-k512-h16-d128-e4m3-full-num_splits-1",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_e4m3_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b9-q256-k512-h16-d128-e4m3-full-num_splits-1",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_e4m3_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": false,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.009800856932997704,
+            "rmse": 0.0016929814592003822,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.0002512931823730469,
+            "rmse": 4.479027120396495e-05,
+            "finite": true
+          },
+          "samples_us": [
+            63.07839751243591,
+            61.73279881477356,
+            61.71519756317139,
+            61.77440285682678,
+            61.76000237464905,
+            61.78560256958008,
+            61.75360083580017,
+            61.76319718360901,
+            61.72959804534912
+          ],
+          "median_us": 61.76000237464905,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, true, false, true, 1>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, true, false, true, 1>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.010426167398691177,
+            "rmse": 0.0016920543275773525,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00025081634521484375,
+            "rmse": 4.478948176256381e-05,
+            "finite": true
+          },
+          "samples_us": [
+            59.28320288658142,
+            58.25920104980469,
+            58.27040076255798,
+            58.30559730529785,
+            58.30559730529785,
+            58.267199993133545,
+            58.267199993133545,
+            58.2863986492157,
+            58.54880213737488
+          ],
+          "median_us": 58.2863986492157,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<224>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<224> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, false, false, true>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<224>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<224> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, false, false, true>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.010758262127637863,
+            "rmse": 0.0016846531070768833,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.0002503395080566406,
+            "rmse": 4.461441858438775e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            66.24000072479248,
+            65.85440039634705,
+            65.74079990386963,
+            65.65120220184326,
+            65.75679779052734,
+            65.76799750328064,
+            65.70720076560974,
+            65.73600172996521,
+            65.8079981803894
+          ],
+          "median_us": 65.75679779052734,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.010758262127637863,
+            "rmse": 0.0016846531070768833,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.0002503395080566406,
+            "rmse": 4.461441858438775e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            65.83840250968933,
+            65.49599766731262,
+            65.60320258140564,
+            65.38400053977966,
+            65.4528021812439,
+            65.4911994934082,
+            65.56159853935242,
+            65.44960141181946,
+            65.49280285835266
+          ],
+          "median_us": 65.49280285835266,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "ragged",
+      "case": {
+        "id": "b4-q257-k384-h6-d128-e4m3-causal-num_splits-1-varlen-True",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_varlen_output"
+        ],
+        "batch": 4,
+        "seqlen_q": 257,
+        "seqlen_k": 384,
+        "heads": 6,
+        "heads_kv": 6,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "e4m3",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 1,
+        "varlen": true
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b4-q257-k384-h6-d128-e4m3-causal-num_splits-1-varlen-True",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_e4m3_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b4-q257-k384-h6-d128-e4m3-causal-num_splits-1-varlen-True",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_e4m3_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.015419848263263702,
+            "rmse": 0.002589527750387788,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.0003261566162109375,
+            "rmse": 4.943546809954569e-05,
+            "finite": true
+          },
+          "samples_us": [
+            20.14240026473999,
+            18.44639927148819,
+            18.36320012807846,
+            18.401600420475006,
+            18.33440065383911,
+            18.457600474357605,
+            18.33440065383911,
+            18.367999792099,
+            18.353599309921265
+          ],
+          "median_us": 18.367999792099,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, true, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 192, 256, 128, false, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, true, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 192, 256, 128, false, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.015419848263263702,
+            "rmse": 0.0025983366649597883,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.0003261566162109375,
+            "rmse": 4.943264866597019e-05,
+            "finite": true
+          },
+          "samples_us": [
+            19.00639981031418,
+            17.681600153446198,
+            17.641599476337433,
+            17.671999335289,
+            17.708800733089447,
+            17.636799812316895,
+            17.67359972000122,
+            17.667199671268463,
+            17.64799952507019
+          ],
+          "median_us": 17.671999335289,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<224>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, true, true, true, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<224> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, true>, flash::VarlenDynamicPersistentTileScheduler<128, 224, 256, 128, false, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<224>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, false, false, false, true, true, true, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<224> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, true>, flash::VarlenDynamicPersistentTileScheduler<128, 224, 256, 128, false, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.015419848263263702,
+            "rmse": 0.0025751215871423483,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00032520294189453125,
+            "rmse": 4.928065027343109e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            24.33439940214157,
+            23.347200453281403,
+            23.35679978132248,
+            23.321600258350372,
+            23.366400599479675,
+            23.310400545597076,
+            23.308800160884857,
+            23.342399299144745,
+            23.316800594329834
+          ],
+          "median_us": 23.342399299144745,
+          "kernels": [
+            "fa3_ws::prepare_tasks(fa3_ws::Params, int)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, true, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.015419848263263702,
+            "rmse": 0.0025751215871423483,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00032520294189453125,
+            "rmse": 4.928065027343109e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            24.23200011253357,
+            23.59520047903061,
+            23.59679937362671,
+            23.48800003528595,
+            23.614400625228882,
+            23.51360023021698,
+            23.636800050735474,
+            23.535999655723572,
+            23.579199612140656
+          ],
+          "median_us": 23.59520047903061,
+          "kernels": [
+            "fa3_ws::prepare_tasks(fa3_ws::Params, int)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, true, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "paged_tma",
+      "case": {
+        "id": "b2-q4-k1024-h16-d128-e4m3-causal-num_splits-4-page_size-128",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_kvcache",
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 2,
+        "seqlen_q": 4,
+        "seqlen_k": 1024,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "e4m3",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 4,
+        "page_size": 128,
+        "softcap": 0.0
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b2-q4-k1024-h16-d128-e4m3-causal-num_splits-4-page_size-128",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_e4m3_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b2-q4-k1024-h16-d128-e4m3-causal-num_splits-4-page_size-128",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_e4m3_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.004726283252239227,
+            "rmse": 0.0011691880645230412,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-05,
+            "rmse": 4.088474452146329e-05,
+            "finite": true
+          },
+          "samples_us": [
+            22.5055992603302,
+            20.473599433898926,
+            20.35840004682541,
+            20.524799823760986,
+            20.40960043668747,
+            20.38400024175644,
+            20.32800018787384,
+            20.440000295639038,
+            20.27519941329956
+          ],
+          "median_us": 20.40960043668747,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<96>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<96> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, true, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 96, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<96>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<96> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, true, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 96, 128, 128, true, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.0050786882638931274,
+            "rmse": 0.0011941483244299889,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-05,
+            "rmse": 4.086664557689801e-05,
+            "finite": true
+          },
+          "samples_us": [
+            24.17600005865097,
+            22.551999986171722,
+            22.571200132369995,
+            22.47840017080307,
+            22.539199888706207,
+            22.45599925518036,
+            22.524799406528473,
+            22.69279956817627,
+            22.675199806690216
+          ],
+          "median_us": 22.551999986171722,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 160, 256, 128, true, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 160, 256, 128, true, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.005240976810455322,
+            "rmse": 0.0011519637191668153,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.489059448242188e-05,
+            "rmse": 4.070574141223915e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            18.20800006389618,
+            17.30719953775406,
+            17.308799922466278,
+            17.30719953775406,
+            17.284800112247467,
+            17.30400025844574,
+            17.339199781417847,
+            17.32960045337677,
+            17.270399630069733
+          ],
+          "median_us": 17.30719953775406,
+          "kernels": [
+            "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.005240976810455322,
+            "rmse": 0.0011519637191668153,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.489059448242188e-05,
+            "rmse": 4.070574141223915e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            17.844800651073456,
+            17.217600345611572,
+            17.30239987373352,
+            17.235200107097626,
+            17.230400443077087,
+            17.22079962491989,
+            17.295999825000763,
+            17.214399576187134,
+            17.319999635219574
+          ],
+          "median_us": 17.235200107097626,
+          "kernels": [
+            "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "paged_gather",
+      "case": {
+        "id": "b4-q1-k4096-h16-d128-e4m3-causal-num_splits-4-page_size-1-force_split-True",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_kvcache"
+        ],
+        "batch": 4,
+        "seqlen_q": 1,
+        "seqlen_k": 4096,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "e4m3",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 4,
+        "page_size": 1,
+        "force_split": true
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b4-q1-k4096-h16-d128-e4m3-causal-num_splits-4-page_size-1-force_split-True",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_e4m3_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b4-q1-k4096-h16-d128-e4m3-causal-num_splits-4-page_size-1-force_split-True",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_e4m3_paged_split_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.00255628302693367,
+            "rmse": 0.0006220899522304535,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.72747802734375e-05,
+            "rmse": 4.295506369089708e-05,
+            "finite": true
+          },
+          "samples_us": [
+            67.45120286941528,
+            65.57120084762573,
+            65.23360013961792,
+            65.39360284805298,
+            64.97759819030762,
+            65.33439755439758,
+            65.12159705162048,
+            65.28000235557556,
+            65.1199996471405
+          ],
+          "median_us": 65.28000235557556,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<96>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<96> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, true, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 96, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<96>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<96> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, true, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 96, 128, 128, true, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.00255628302693367,
+            "rmse": 0.0006219635833986104,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.72747802734375e-05,
+            "rmse": 4.2890831537079066e-05,
+            "finite": true
+          },
+          "samples_us": [
+            91.6047990322113,
+            90.15679955482483,
+            90.18239974975586,
+            90.09919762611389,
+            90.10720252990723,
+            90.16640186309814,
+            90.1423990726471,
+            90.10720252990723,
+            90.08960127830505
+          ],
+          "median_us": 90.1423990726471,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 160, 256, 128, true, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 160, 256, 128, true, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.002422954887151718,
+            "rmse": 0.0006089991074986756,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.72747802734375e-05,
+            "rmse": 4.278168853488751e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            181.27520084381104,
+            180.33599853515625,
+            180.3887963294983,
+            180.39519786834717,
+            180.26080131530762,
+            180.3231954574585,
+            180.30879497528076,
+            180.56000471115112,
+            180.27360439300537
+          ],
+          "median_us": 180.33599853515625,
+          "kernels": [
+            "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.002422954887151718,
+            "rmse": 0.0006089991074986756,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.72747802734375e-05,
+            "rmse": 4.278168853488751e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            180.91200590133667,
+            180.2191972732544,
+            180.34240007400513,
+            180.20960092544556,
+            180.00160455703735,
+            180.40319681167603,
+            180.31359910964966,
+            180.54239749908447,
+            180.12319803237915
+          ],
+          "median_us": 180.31359910964966,
+          "kernels": [
+            "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "smallm_paged",
+          "output": {
+            "max_abs": 0.002422954887151718,
+            "rmse": 0.0006089991074986756,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.72747802734375e-05,
+            "rmse": 4.278168853488751e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            105.44320344924927,
+            105.26399612426758,
+            105.03679513931274,
+            104.8799991607666,
+            104.52959537506104,
+            104.57279682159424,
+            104.22079563140869,
+            104.45760488510132,
+            104.95680570602417
+          ],
+          "median_us": 104.8799991607666,
+          "kernels": [
+            "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+            "void fa3_ws::fa3_paged_smallm_kernel<__nv_fp8_e4m3>(CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "local",
+      "case": {
+        "id": "b4-q113-k203-h6-d128-e4m3-full-num_splits-1-window_left-64-window_right-32",
+        "source": [
+          "both:tests/test_flash_attn.py:test_flash_attn_output",
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 4,
+        "seqlen_q": 113,
+        "seqlen_k": 203,
+        "heads": 6,
+        "heads_kv": 6,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "e4m3",
+        "causal": false,
+        "versions": [
+          3
+        ],
+        "num_splits": 1,
+        "window_left": 64,
+        "window_right": 32
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b4-q113-k203-h6-d128-e4m3-full-num_splits-1-window_left-64-window_right-32",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_e4m3_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b4-q113-k203-h6-d128-e4m3-full-num_splits-1-window_left-64-window_right-32",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_e4m3_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": false,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.022058194503188133,
+            "rmse": 0.0036163514014333487,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00028324127197265625,
+            "rmse": 5.701377085642889e-05,
+            "finite": true
+          },
+          "samples_us": [
+            14.416000247001648,
+            13.79999965429306,
+            13.77280056476593,
+            13.85439932346344,
+            13.758400082588196,
+            13.819199800491333,
+            13.823999464511871,
+            13.916799426078796,
+            13.766400516033173
+          ],
+          "median_us": 13.819199800491333,
+          "kernels": [
+            "Memset (Device)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, true, false, true, 1>, flash::DynamicPersistentTileScheduler<256, 128, false, true, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, true, false, true, 1>, flash::DynamicPersistentTileScheduler<256, 128, false, true, true> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.022058194503188133,
+            "rmse": 0.0036164827179163694,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00028324127197265625,
+            "rmse": 5.701377085642889e-05,
+            "finite": true
+          },
+          "samples_us": [
+            14.667199552059174,
+            14.271999895572662,
+            14.326399564743042,
+            14.201599359512329,
+            14.339199662208557,
+            14.312000572681427,
+            14.294399321079254,
+            14.350399374961853,
+            14.343999326229095
+          ],
+          "median_us": 14.326399564743042,
+          "kernels": [
+            "Memset (Device)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<224>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<224> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, false, false, true>, flash::DynamicPersistentTileScheduler<256, 128, false, false, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<224>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, true, false, false, false, false, false, true, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<224> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, false, false, true>, flash::DynamicPersistentTileScheduler<256, 128, false, false, true> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.022058194503188133,
+            "rmse": 0.0035300441086292267,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00028324127197265625,
+            "rmse": 5.6929955462692305e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            14.926399290561676,
+            14.353600144386292,
+            14.321599900722504,
+            14.32960033416748,
+            14.392000436782837,
+            14.35520052909851,
+            14.32960033416748,
+            14.343999326229095,
+            14.350399374961853
+          ],
+          "median_us": 14.350399374961853,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.022058194503188133,
+            "rmse": 0.0035300441086292267,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00028324127197265625,
+            "rmse": 5.6929955462692305e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            14.723199605941772,
+            14.372800290584564,
+            14.350399374961853,
+            14.295999705791473,
+            14.361600577831268,
+            14.326399564743042,
+            14.319999516010284,
+            14.283199608325958,
+            14.35520052909851
+          ],
+          "median_us": 14.350399374961853,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "v_colmajor",
+      "case": {
+        "id": "b9-q128-k192-h16-d128-e4m3-full-v_colmajor-True-num_splits-1",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 9,
+        "seqlen_q": 128,
+        "seqlen_k": 192,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "e4m3",
+        "causal": false,
+        "versions": [
+          3
+        ],
+        "v_colmajor": true,
+        "num_splits": 1
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b9-q128-k192-h16-d128-e4m3-full-v_colmajor-True-num_splits-1",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_e4m3_packgqa_sm90-vcolmajor",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": true,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b9-q128-k192-h16-d128-e4m3-full-v_colmajor-True-num_splits-1",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_e4m3_sm90-vcolmajor",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": false,
+            "v_colmajor": true,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.01886773109436035,
+            "rmse": 0.0026705979835242033,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.0003662109375,
+            "rmse": 5.058489114162512e-05,
+            "finite": true
+          },
+          "samples_us": [
+            17.748799920082092,
+            16.284799575805664,
+            16.26880019903183,
+            16.275200247764587,
+            16.29119962453842,
+            16.276800632476807,
+            16.278399527072906,
+            16.29119962453842,
+            16.308799386024475
+          ],
+          "median_us": 16.284799575805664,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, true, true, false, true, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, true, false, false, 1>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, true, true, false, true, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, true, false, false, 1>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.01886773109436035,
+            "rmse": 0.0026705979835242033,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.0003662109375,
+            "rmse": 5.058489114162512e-05,
+            "finite": true
+          },
+          "samples_us": [
+            14.372800290584564,
+            13.459199666976929,
+            13.48000019788742,
+            13.465599715709686,
+            13.462400436401367,
+            13.452799618244171,
+            13.45440000295639,
+            13.443200290203094,
+            13.459199666976929
+          ],
+          "median_us": 13.459199666976929,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, true, true, false, false, true>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, false, false, false>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<192>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, true, true, false, false, true>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, false, false, false, false>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.01886773109436035,
+            "rmse": 0.002616564277559519,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00036716461181640625,
+            "rmse": 5.045296347816475e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            27.320000529289246,
+            26.903998851776123,
+            26.83199942111969,
+            26.888000965118408,
+            26.88640058040619,
+            26.849600672721863,
+            26.865598559379578,
+            26.824000477790833,
+            26.923200488090515
+          ],
+          "median_us": 26.88640058040619,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.01886773109436035,
+            "rmse": 0.002616564277559519,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 0.00036716461181640625,
+            "rmse": 5.045296347816475e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            28.196799755096436,
+            27.827200293540955,
+            27.823999524116516,
+            27.78559923171997,
+            27.830401062965393,
+            27.771198749542236,
+            27.843201160430908,
+            27.801600098609924,
+            27.830401062965393
+          ],
+          "median_us": 27.827200293540955,
+          "kernels": [
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    },
+    {
+      "strategy": "softcap",
+      "case": {
+        "id": "b2-q4-k1024-h16-d128-e4m3-causal-num_splits-4-page_size-128-softcap-50.0",
+        "source": [
+          "both:hopper/test_flash_attn.py:test_flash_attn_kvcache",
+          "both:hopper/test_flash_attn.py:test_flash_attn_output"
+        ],
+        "batch": 2,
+        "seqlen_q": 4,
+        "seqlen_k": 1024,
+        "heads": 16,
+        "heads_kv": 16,
+        "head_dim": 128,
+        "head_dim_v": 128,
+        "dtype": "e4m3",
+        "causal": true,
+        "versions": [
+          3
+        ],
+        "num_splits": 4,
+        "page_size": 128,
+        "softcap": 50.0
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b2-q4-k1024-h16-d128-e4m3-causal-num_splits-4-page_size-128-softcap-50.0",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim128_e4m3_paged_split_softcap_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_softcap_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_softcap_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": true,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b2-q4-k1024-h16-d128-e4m3-causal-num_splits-4-page_size-128-softcap-50.0",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim128_e4m3_paged_split_softcap_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_softcap_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim128_e4m3_paged_split_softcap_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu",
+              "hopper/flash_fwd_combine.cu"
+            ],
+            "dim": 128,
+            "dim_v": 128,
+            "causal": false,
+            "split": true,
+            "paged": true,
+            "softcap": true,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.005881642922759056,
+            "rmse": 0.0011599523713812232,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 8.869171142578125e-05,
+            "rmse": 4.1563289414625615e-05,
+            "finite": true
+          },
+          "samples_us": [
+            23.38239997625351,
+            21.353599429130554,
+            21.12320065498352,
+            21.267199516296387,
+            21.105599403381348,
+            21.356800198554993,
+            21.092799305915833,
+            21.278400719165802,
+            21.167999505996704
+          ],
+          "median_us": 21.267199516296387,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<96>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<96> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, true, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 96, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<96>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<96> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, true, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 96, 128, 128, true, true, true, true, false, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.005174245685338974,
+            "rmse": 0.0011928523890674114,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 8.869171142578125e-05,
+            "rmse": 4.158488809480332e-05,
+            "finite": true
+          },
+          "samples_us": [
+            24.740800261497498,
+            23.048000037670135,
+            23.102399706840515,
+            23.03840070962906,
+            23.073600232601166,
+            23.057599365711212,
+            23.073600232601166,
+            23.049600422382355,
+            23.08479994535446
+          ],
+          "median_us": 23.073600232601166,
+          "kernels": [
+            "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, false, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 160, 256, 128, true, true, true, true, true, true> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, true, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 160, 256, 128, true, true, true, true, true, true> > >::Params)",
+            "void flash::prepare_varlen_num_blocks_kernel<1, true>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)"
+          ]
+        },
+        {
+          "implementation": "ws_independent",
+          "output": {
+            "max_abs": 0.004752308130264282,
+            "rmse": 0.0011575714452192187,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 8.869171142578125e-05,
+            "rmse": 4.143125261180103e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            21.980799734592438,
+            21.09760046005249,
+            21.089600026607513,
+            21.09919935464859,
+            21.062399446964264,
+            21.052800118923187,
+            21.12479954957962,
+            21.09919935464859,
+            21.09439969062805
+          ],
+          "median_us": 21.09760046005249,
+          "kernels": [
+            "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        },
+        {
+          "implementation": "ws_pingpong",
+          "output": {
+            "max_abs": 0.004752308130264282,
+            "rmse": 0.0011575714452192187,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 8.869171142578125e-05,
+            "rmse": 4.143125261180103e-05,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            21.799999475479126,
+            21.10079973936081,
+            21.09760046005249,
+            21.084800362586975,
+            21.09439969062805,
+            21.065600216388702,
+            21.435199677944183,
+            21.09439969062805,
+            21.113599836826324
+          ],
+          "median_us": 21.09760046005249,
+          "kernels": [
+            "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+            "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    }
+  ]
+}

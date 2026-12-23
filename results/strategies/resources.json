@@ -1,0 +1,786 @@
+{
+  "intra": {
+    "source_sha256": "d9b9e63ee78be91a80c975facd1178e0f2ea2b6d31113ef03a561b8c87dcf294",
+    "header_sha256": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+    "compile_target": "sm_90a",
+    "compiler": "CUDA 12.8.93",
+    "ignored_setmaxnreg_warnings": 0,
+    "serialized_wgmma_warnings": 0,
+    "max_spill_store_bytes": 0,
+    "max_spill_load_bytes": 0,
+    "functions": [
+      {
+        "function": "void fa3_intra::fa3_intra_kernel<false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, __half*, float*, int, int, int)",
+        "registers": 96,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 57344,
+        "static_sass_counts": {
+          "HGMMA": 12,
+          "QGMMA": 0,
+          "UTMALDG": 5,
+          "UTMASTG": 0,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 5,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_intra::fa3_intra_kernel<true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, __half*, float*, int, int, int)",
+        "registers": 96,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 57344,
+        "static_sass_counts": {
+          "HGMMA": 12,
+          "QGMMA": 0,
+          "UTMALDG": 5,
+          "UTMASTG": 0,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 1,
+          "wait_group_0": 3,
+          "named_bar_arrive": 0
+        }
+      }
+    ]
+  },
+  "cluster": {
+    "source_sha256": "ecd3114e00a71b2113ed48fab3f6e0dd9c8ed547b27fd16d61c9c008d7ef84d5",
+    "header_sha256": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+    "compile_target": "sm_90a",
+    "compiler": "CUDA 12.8.93",
+    "ignored_setmaxnreg_warnings": 0,
+    "serialized_wgmma_warnings": 0,
+    "max_spill_store_bytes": 0,
+    "max_spill_load_bytes": 0,
+    "functions": [
+      {
+        "function": "void fa3_cluster::fa3_cluster_kernel<false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, float*, int, int, int)",
+        "registers": 187,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 98304,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 6,
+          "UTMASTG": 2,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_cluster::fa3_cluster_kernel<false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, float*, int, int, int)",
+        "registers": 170,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 81920,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 6,
+          "UTMASTG": 2,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_cluster::fa3_cluster_kernel<true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, float*, int, int, int)",
+        "registers": 192,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 98304,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 6,
+          "UTMASTG": 2,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 4,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 4
+        }
+      },
+      {
+        "function": "void fa3_cluster::fa3_cluster_kernel<true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, float*, int, int, int)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 81920,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 6,
+          "UTMASTG": 2,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 4,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 4
+        }
+      }
+    ]
+  },
+  "ws": {
+    "source_sha256": "2a5d96e5e5c953381e020eef2f2c31a6915080bd575273c31958e4d474dac179",
+    "header_sha256": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+    "compile_target": "sm_90a",
+    "compiler": "CUDA 12.8.93",
+    "ignored_setmaxnreg_warnings": 0,
+    "serialized_wgmma_warnings": 0,
+    "max_spill_store_bytes": 0,
+    "max_spill_load_bytes": 0,
+    "functions": [
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 1, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 147456,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 147456,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 1, true, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 147456,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 2, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 163840,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 2, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 163840,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 2, true, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 163840,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 1, false, false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 147456,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 147456,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 1, true, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 147456,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 2, false, false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 163840,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 2
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 2, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 163840,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 2
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__half, 2, true, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 163840,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 7,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 2
+        }
+      },
+      {
+        "function": "void fa3_ws::append_kv<__half>(fa3_ws::Params)",
+        "registers": 24,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 1024,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 0,
+          "UTMALDG": 0,
+          "UTMASTG": 0,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 0,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::combine<__half>(fa3_ws::Params)",
+        "registers": 32,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 1024,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 0,
+          "UTMALDG": 0,
+          "UTMASTG": 0,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 0,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_paged_smallm_kernel<__half>(CUtensorMap_st, fa3_ws::Params)",
+        "registers": 198,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 147456,
+        "static_sass_counts": {
+          "HGMMA": 16,
+          "QGMMA": 0,
+          "UTMALDG": 2,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 106496,
+        "dynamic_shared_bytes_v_colmajor": 73728,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 106496,
+        "dynamic_shared_bytes_v_colmajor": 73728,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, true, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 106496,
+        "dynamic_shared_bytes_v_colmajor": 73728,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, false, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 114688,
+        "dynamic_shared_bytes_v_colmajor": 81920,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 114688,
+        "dynamic_shared_bytes_v_colmajor": 81920,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, true, true, false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 114688,
+        "dynamic_shared_bytes_v_colmajor": 81920,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 106496,
+        "dynamic_shared_bytes_v_colmajor": 73728,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 106496,
+        "dynamic_shared_bytes_v_colmajor": 73728,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 1, true, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 248,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 106496,
+        "dynamic_shared_bytes_v_colmajor": 73728,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, false, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 114688,
+        "dynamic_shared_bytes_v_colmajor": 81920,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 2
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, false, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 114688,
+        "dynamic_shared_bytes_v_colmajor": 81920,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 2
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_ws_kernel<__nv_fp8_e4m3, 2, true, true, true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, fa3_ws::Params)",
+        "registers": 168,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 114688,
+        "dynamic_shared_bytes_v_colmajor": 81920,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 4,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 2,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 2
+        }
+      },
+      {
+        "function": "void fa3_ws::append_kv<__nv_fp8_e4m3>(fa3_ws::Params)",
+        "registers": 24,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 1024,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 0,
+          "UTMALDG": 0,
+          "UTMASTG": 0,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 0,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::combine<__nv_bfloat16>(fa3_ws::Params)",
+        "registers": 32,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 1024,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 0,
+          "UTMALDG": 0,
+          "UTMASTG": 0,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 0,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "void fa3_ws::fa3_paged_smallm_kernel<__nv_fp8_e4m3>(CUtensorMap_st, fa3_ws::Params)",
+        "registers": 196,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 2048,
+        "dynamic_shared_bytes": 90112,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 8,
+          "UTMALDG": 1,
+          "UTMASTG": 0,
+          "LDGSTS": 4,
+          "USETMAXREG": 0,
+          "PRMT": 70,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 2,
+          "named_bar_arrive": 0
+        }
+      },
+      {
+        "function": "fa3_ws::prepare_tasks(fa3_ws::Params, int)",
+        "registers": 23,
+        "stack_bytes": 0,
+        "cuobjdump_shared_bytes": 1024,
+        "static_sass_counts": {
+          "HGMMA": 0,
+          "QGMMA": 0,
+          "UTMALDG": 0,
+          "UTMASTG": 0,
+          "LDGSTS": 0,
+          "USETMAXREG": 0,
+          "PRMT": 0,
+          "multicast": 0,
+          "wait_group_1": 0,
+          "wait_group_0": 0,
+          "named_bar_arrive": 0
+        }
+      }
+    ],
+    "math_sha256": "dd78c6c86f41ab6eedb6be149f572f7c38be93370d9b366b1269cc06fd22cd5f"
+  }
+}

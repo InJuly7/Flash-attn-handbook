@@ -341,6 +341,86 @@
       ]
     },
     {
+      "id": "fa3.intra_overlap_attention",
+      "path": "flash-attn-v3/fa3_intra_overlap_attention.cu",
+      "title": "FA3 D64 SS PV 与 Intra-WG overlap",
+      "target": "sm_90a",
+      "learned": false,
+      "prerequisites": [
+        "fa3.tma_wgmma_attention"
+      ],
+      "knowledge_points": [
+        "双 P slot，QK(n) 与 PV(n-1) 两组异步 WGMMA",
+        "wait_group 1 后运行 online softmax，wait_group 0 后 rescale O",
+        "D64 与 Bc64 的 SS PV fragment 及 TMA slot"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2407.08608"
+      ],
+      "flags": [
+        "-lcuda"
+      ],
+      "dependencies": [
+        "flash-attn-v3/fa3_hopper_primitives.cuh",
+        "flash-attn-v3/fa3_strategy_test_support.cuh"
+      ]
+    },
+    {
+      "id": "fa3.ws_attention",
+      "path": "flash-attn-v3/fa3_ws_attention.cu",
+      "title": "FA3 Warp Specialization 与 KV Cache 调度",
+      "target": "sm_90a",
+      "learned": false,
+      "prerequisites": [
+        "fa3.intra_overlap_attention"
+      ],
+      "knowledge_points": [
+        "Producer/consumer、setmaxnreg、K/V full-empty mbarrier",
+        "双 consumer warpgroup 的 QK/PV ping-pong；static/dynamic persistent scheduler",
+        "ragged cu_seqlens、paged TMA/cp.async gather、append KV、Small-M Decode 与 Split-KV combine",
+        "causal/local/softcap mask、FP16/E4M3 输入与独立 CPU reference",
+        "FP8 V row-major producer 转置与 col-major TMA 直接搬运"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2407.08608",
+        "https://github.com/sgl-project/sgl-flash-attn/tree/fc8cbad6b6b90220cf6ef8121c29e299a3ba7d9a/hopper"
+      ],
+      "flags": [
+        "-lcuda"
+      ],
+      "dependencies": [
+        "flash-attn-v3/fa3_hopper_primitives.cuh",
+        "flash-attn-v3/fa3_ws_math.cuh",
+        "flash-attn-v3/fa3_strategy_test_support.cuh"
+      ]
+    },
+    {
+      "id": "fa3.cluster_attention",
+      "path": "flash-attn-v3/fa3_cluster_attention.cu",
+      "title": "FA3 Cluster TMA multicast 与 TMA epilogue",
+      "target": "sm_90a",
+      "learned": false,
+      "prerequisites": [
+        "fa3.ws_attention"
+      ],
+      "knowledge_points": [
+        "相邻两个 CTA 的 K/V TMA multicast 与 cluster barrier",
+        "RS/SS PV 比较及 P shared scratch",
+        "SW128 O staging 与 TMA store；GMMA descriptor start address 字段"
+      ],
+      "references": [
+        "https://github.com/sgl-project/sgl-flash-attn/tree/fc8cbad6b6b90220cf6ef8121c29e299a3ba7d9a/hopper",
+        "https://docs.nvidia.com/cuda/parallel-thread-execution/"
+      ],
+      "flags": [
+        "-lcuda"
+      ],
+      "dependencies": [
+        "flash-attn-v3/fa3_hopper_primitives.cuh",
+        "flash-attn-v3/fa3_strategy_test_support.cuh"
+      ]
+    },
+    {
       "id": "cute.fa3_attention",
       "path": "cutlass-cute/fa3/fa3_cute_attention.cu",
       "title": "CuTe FA3 WGMMA MHA 导学",

@@ -1,0 +1,195 @@
+{
+  "device": "NVIDIA H20-3e",
+  "cuda_version": "12.8",
+  "source_sha256": "d9b9e63ee78be91a80c975facd1178e0f2ea2b6d31113ef03a561b8c87dcf294",
+  "header_sha256": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+  "library_sha256": "ae541db89941e878554167b2b50ce47d3ce37367cb2b082fe5227df3552c6886",
+  "graph_reps": 20,
+  "cases": [
+    {
+      "case": {
+        "id": "b32-q512-k512-h32-d64-fp16-full-num_splits-1",
+        "source": [
+          "both:benchmarks/benchmark_flash_attention.py:72-96"
+        ],
+        "batch": 32,
+        "seqlen_q": 512,
+        "seqlen_k": 512,
+        "heads": 32,
+        "heads_kv": 32,
+        "head_dim": 64,
+        "head_dim_v": 64,
+        "dtype": "fp16",
+        "causal": false,
+        "versions": [
+          2,
+          3
+        ],
+        "num_splits": 1
+      },
+      "upstream_routes": [
+        {
+          "case_id": "b32-q512-k512-h32-d64-fp16-full-num_splits-1",
+          "repo": "vllm",
+          "key": "fa3-flash_fwd_hdim64_fp16_packgqa_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim64_fp16_packgqa_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim64_fp16_packgqa_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 64,
+            "dim_v": 64,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": true,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        },
+        {
+          "case_id": "b32-q512-k512-h32-d64-fp16-full-num_splits-1",
+          "repo": "sglang",
+          "key": "fa3-flash_fwd_hdim64_fp16_sm90",
+          "spec": {
+            "version": 3,
+            "source": "hopper/instantiations/flash_fwd_hdim64_fp16_sm90.cu",
+            "files": [
+              "hopper/instantiations/flash_fwd_hdim64_fp16_sm90.cu",
+              "hopper/flash_prepare_scheduler.cu"
+            ],
+            "dim": 64,
+            "dim_v": 64,
+            "causal": false,
+            "split": false,
+            "paged": false,
+            "softcap": false,
+            "pack": false,
+            "v_colmajor": false,
+            "package_profile": false
+          }
+        }
+      ],
+      "implementations": [
+        {
+          "implementation": "vllm",
+          "output": {
+            "max_abs": 0.0002650618553161621,
+            "rmse": 2.0065654098289087e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.9573100707457343e-07,
+            "finite": true
+          },
+          "samples_us": [
+            750.324821472168,
+            749.3152141571045,
+            749.8032093048096,
+            746.1487770080566,
+            746.0288047790527,
+            746.7055797576904,
+            746.5184211730957,
+            748.9967823028564,
+            748.4272003173828
+          ],
+          "median_us": 748.4272003173828,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<192>, cute::C<192>, cute::C<64> >, 64, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, false, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<192>, cute::C<64>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 384, false, true, false, false, 1>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<192>, cute::C<192>, cute::C<64> >, 64, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, false, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<192>, cute::C<64>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 384, false, true, false, false, 1>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "sglang",
+          "output": {
+            "max_abs": 0.0002650618553161621,
+            "rmse": 2.0065654098289087e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 9.5367431640625e-07,
+            "rmse": 3.9573100707457343e-07,
+            "finite": true
+          },
+          "samples_us": [
+            711.0064029693604,
+            718.9375877380371,
+            710.80641746521,
+            716.7791843414307,
+            707.9360008239746,
+            715.883207321167,
+            707.5503826141357,
+            718.0848121643066,
+            709.3455791473389
+          ],
+          "median_us": 711.0064029693604,
+          "kernels": [
+            "void cutlass::device_kernel<flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<192>, cute::C<192>, cute::C<64> >, 64, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<192>, cute::C<64>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 384, false, false, false, false>, flash::StaticPersistentTileScheduler<false> > > >(flash::enable_sm90<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<192>, cute::C<192>, cute::C<64> >, 64, cutlass::half_t, float, cutlass::arch::Sm90, false, false, false, false, false, false, false, false, true, false, false, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<192>, cute::C<64>, cute::C<192> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::half_t, cutlass::arch::Sm90, 384, false, false, false, false>, flash::StaticPersistentTileScheduler<false> > >::Params)"
+          ]
+        },
+        {
+          "implementation": "intra_wait0",
+          "output": {
+            "max_abs": 0.0002549886703491211,
+            "rmse": 1.9924964362871833e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 3.889350637109601e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            604.9295902252197,
+            603.8335800170898,
+            604.2736053466797,
+            604.3456077575684,
+            603.0848026275635,
+            602.3344039916992,
+            603.0223846435547,
+            603.5711765289307,
+            605.7007789611816
+          ],
+          "median_us": 603.8335800170898,
+          "kernels": [
+            "void fa3_intra::fa3_intra_kernel<false>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, __half*, float*, int, int, int)"
+          ]
+        },
+        {
+          "implementation": "intra_wait1",
+          "output": {
+            "max_abs": 0.0002549886703491211,
+            "rmse": 1.9924964362871833e-05,
+            "finite": true
+          },
+          "lse": {
+            "max_abs": 1.430511474609375e-06,
+            "rmse": 3.889350637109601e-07,
+            "finite": true
+          },
+          "correctness_pass": true,
+          "samples_us": [
+            575.0048160552979,
+            574.1136074066162,
+            574.0848064422607,
+            574.0831851959229,
+            572.5296020507812,
+            572.0399856567383,
+            572.2496032714844,
+            572.764778137207,
+            573.799991607666
+          ],
+          "median_us": 573.799991607666,
+          "kernels": [
+            "void fa3_intra::fa3_intra_kernel<true>(CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, __half*, float*, int, int, int)"
+          ]
+        }
+      ],
+      "correctness_pass": true
+    }
+  ]
+}

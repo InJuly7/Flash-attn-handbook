@@ -1,0 +1,121 @@
+{
+  "local_exact_arch_compile": {
+    "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+    "device": null,
+    "lessons": [
+      {
+        "id": "fa3.intra_overlap_attention",
+        "source_sha256": "d9b9e63ee78be91a80c975facd1178e0f2ea2b6d31113ef03a561b8c87dcf294",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": [],
+        "dependencies": {
+          "flash-attn-v3/fa3_hopper_primitives.cuh": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+          "flash-attn-v3/fa3_strategy_test_support.cuh": "ae919ed35de52f2111a796aea41173151369eeccfa97fa975b8d42a741123ce5"
+        }
+      },
+      {
+        "id": "fa3.ws_attention",
+        "source_sha256": "2a5d96e5e5c953381e020eef2f2c31a6915080bd575273c31958e4d474dac179",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": [],
+        "dependencies": {
+          "flash-attn-v3/fa3_hopper_primitives.cuh": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+          "flash-attn-v3/fa3_ws_math.cuh": "dd78c6c86f41ab6eedb6be149f572f7c38be93370d9b366b1269cc06fd22cd5f",
+          "flash-attn-v3/fa3_strategy_test_support.cuh": "ae919ed35de52f2111a796aea41173151369eeccfa97fa975b8d42a741123ce5"
+        }
+      },
+      {
+        "id": "fa3.cluster_attention",
+        "source_sha256": "ecd3114e00a71b2113ed48fab3f6e0dd9c8ed547b27fd16d61c9c008d7ef84d5",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": [],
+        "dependencies": {
+          "flash-attn-v3/fa3_hopper_primitives.cuh": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+          "flash-attn-v3/fa3_strategy_test_support.cuh": "ae919ed35de52f2111a796aea41173151369eeccfa97fa975b8d42a741123ce5"
+        }
+      }
+    ]
+  },
+  "h20": {
+    "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0\n",
+    "device": "0",
+    "lessons": [
+      {
+        "id": "fa3.intra_overlap_attention",
+        "source_sha256": "d9b9e63ee78be91a80c975facd1178e0f2ea2b6d31113ef03a561b8c87dcf294",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": [
+          {
+            "args": [],
+            "status": "pass"
+          }
+        ],
+        "dependencies": {
+          "flash-attn-v3/fa3_hopper_primitives.cuh": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+          "flash-attn-v3/fa3_strategy_test_support.cuh": "ae919ed35de52f2111a796aea41173151369eeccfa97fa975b8d42a741123ce5"
+        },
+        "reference_log": [
+          "intra wait0: max_abs=0.000152207 max_lse_abs=8.11232e-07",
+          "intra wait1: max_abs=0.000152207 max_lse_abs=8.11232e-07"
+        ]
+      },
+      {
+        "id": "fa3.ws_attention",
+        "source_sha256": "2a5d96e5e5c953381e020eef2f2c31a6915080bd575273c31958e4d474dac179",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": [
+          {
+            "args": [],
+            "status": "pass"
+          }
+        ],
+        "dependencies": {
+          "flash-attn-v3/fa3_hopper_primitives.cuh": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+          "flash-attn-v3/fa3_ws_math.cuh": "dd78c6c86f41ab6eedb6be149f572f7c38be93370d9b366b1269cc06fd22cd5f",
+          "flash-attn-v3/fa3_strategy_test_support.cuh": "ae919ed35de52f2111a796aea41173151369eeccfa97fa975b8d42a741123ce5"
+        },
+        "reference_log": [
+          "FP16 dense pingpong: max_abs=0.000132268 max_lse_abs=8.71352e-07",
+          "FP8 dense pingpong: max_abs=0.00757652 max_lse_abs=0.000148828",
+          "FP16 ragged causal: max_abs=0.000242038 max_lse_abs=7.62798e-07",
+          "FP8 ragged causal: max_abs=0.0181961 max_lse_abs=0.000220084",
+          "FP16 paged TMA split append: max_abs=0.000128124 max_lse_abs=5.45091e-07",
+          "FP8 paged gather split: max_abs=0.0069563 max_lse_abs=9.11461e-05",
+          "FP16 smallM paged split: max_abs=0.000143669 max_lse_abs=3.28376e-07",
+          "FP8 smallM paged split: max_abs=0.0069563 max_lse_abs=9.11461e-05",
+          "FP16 local tail softcap: max_abs=0.000353308 max_lse_abs=4.25551e-06",
+          "FP8 local tail softcap: max_abs=0.0159493 max_lse_abs=0.000127659",
+          "FP8 V colmajor: max_abs=0.013314 max_lse_abs=0.000125958",
+          "FP16 all-masked causal rows: max_abs=0.000478527 max_lse_abs=3.2071e-07"
+        ]
+      },
+      {
+        "id": "fa3.cluster_attention",
+        "source_sha256": "ecd3114e00a71b2113ed48fab3f6e0dd9c8ed547b27fd16d61c9c008d7ef84d5",
+        "target": "sm_90a",
+        "compile": "pass",
+        "runs": [
+          {
+            "args": [],
+            "status": "pass"
+          }
+        ],
+        "dependencies": {
+          "flash-attn-v3/fa3_hopper_primitives.cuh": "6e97f34b456d6b52a614be2cbcf9d86fb94063eea44b73015850f29363479947",
+          "flash-attn-v3/fa3_strategy_test_support.cuh": "ae919ed35de52f2111a796aea41173151369eeccfa97fa975b8d42a741123ce5"
+        },
+        "reference_log": [
+          "unicast SS: max_abs=0.000160041 max_lse_abs=7.12613e-07",
+          "unicast RS: max_abs=0.000160041 max_lse_abs=7.12613e-07",
+          "cluster SS: max_abs=0.000160041 max_lse_abs=7.12613e-07",
+          "cluster RS: max_abs=0.000160041 max_lse_abs=7.12613e-07"
+        ]
+      }
+    ]
+  }
+}

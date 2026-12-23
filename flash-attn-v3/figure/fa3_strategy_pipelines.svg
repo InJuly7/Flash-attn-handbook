@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="820" viewBox="0 0 1160 820">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4d6079"/></marker></defs>
+<style>
+text{font-family:"DejaVu Sans",sans-serif;fill:#162c44}.title{font-size:24px;font-weight:700}.sub{font-size:18px;font-weight:700}.label{font-size:14px;font-weight:600}.small{font-size:13px}.box{stroke:#b7c7d9;stroke-width:1;rx:5}.arr{stroke:#4d6079;stroke-width:1.7;fill:none;marker-end:url(#arr)}.sep{stroke:#d9e3ed;stroke-width:1}
+</style>
+<rect width="1160" height="820" fill="white"/>
+<text x="28" y="37" class="title">Hopper FA3 — three scheduling strategies</text>
+
+<text x="28" y="76" class="sub">1 · Intra-warpgroup overlap, D64 / FP16 / SS PV</text>
+<text x="28" y="99" class="small">Br=Bc=D=64, 128 lanes, Q 8 KiB; K/V/P each two 8 KiB slots. O and S: 32 FP32 registers/lane.</text>
+<text x="30" y="141" class="label">Tensor Core</text>
+<rect x="160" y="118" width="192" height="39" class="box" fill="#ddebfd"/><text x="182" y="142" class="label">QK(n), group 0</text>
+<rect x="354" y="118" width="296" height="39" class="box" fill="#fcebd8"/><text x="375" y="142" class="label">PV(n−1), group 1</text>
+<text x="30" y="193" class="label">CUDA core</text>
+<rect x="352" y="171" width="298" height="38" class="box" fill="#e0f1e8"/><text x="365" y="194" class="label">Softmax(n) → P[slot n]</text>
+<rect x="652" y="171" width="205" height="38" class="box" fill="#ddebfd"/><text x="666" y="194" class="label">rescale R_O</text>
+<path d="M352 158V171" class="arr"/><path d="M650 158V171" class="arr"/>
+<text x="234" y="227" class="small">wait_group(1)</text><text x="665" y="227" class="small">wait_group(0)</text>
+<rect x="900" y="117" width="226" height="92" class="box" fill="#f1f5f9"/>
+<text x="915" y="140" class="label">P double-buffer</text><text x="915" y="163" class="small">P[n−1] read by PV</text><text x="915" y="184" class="small">P[n] written by Softmax</text>
+<line x1="28" y1="247" x2="1132" y2="247" class="sep"/>
+
+<text x="28" y="280" class="sub">2 · Warp specialization and persistent scheduling, D128</text>
+<rect x="28" y="299" width="260" height="111" class="box" fill="#e0f1e8"/>
+<text x="42" y="324" class="label">WG0 producer · 40 registers</text>
+<text x="42" y="347" class="small">TMA / paged cp.async</text>
+<text x="42" y="368" class="small">FP8 row-major V → Vt</text>
+<text x="42" y="389" class="small">FP8 col-major V → Vt directly</text>
+<path d="M288 334H335" class="arr"/><text x="294" y="324" class="small">full</text>
+<path d="M335 383H288" class="arr"/><text x="294" y="402" class="small">empty</text>
+<rect x="336" y="299" width="240" height="111" class="box" fill="#edf3f9"/>
+<text x="350" y="324" class="label">Shared memory slots</text><text x="350" y="348" class="small">Q + K0/K1 + V0/V1</text>
+<text x="350" y="370" class="small">K/V: separate mbarriers</text><text x="350" y="391" class="small">FP8: Vt0/Vt1 if transpose</text>
+<path d="M576 354H626" class="arr"/>
+<rect x="627" y="299" width="499" height="111" class="box" fill="#ddebfd"/>
+<text x="642" y="324" class="label">WG1 + WG2 consumers · 232 registers/lane each</text>
+<text x="642" y="347" class="small">Each WG handles 64 Q rows; QK → Softmax → PV</text>
+<text x="642" y="368" class="small">K empty after QK, V empty after PV</text>
+<text x="642" y="389" class="small">Single consumer uses 248 regs when Sq is small</text>
+<text x="30" y="445" class="label">Ping-pong named barriers (256 participants)</text>
+<text x="30" y="481" class="small">WG1</text><text x="30" y="520" class="small">WG2</text>
+<rect x="160" y="460" width="135" height="28" class="box" fill="#ddebfd"/><text x="210" y="479" class="small">QK</text>
+<rect x="296" y="460" width="140" height="28" class="box" fill="#e0f1e8"/><text x="326" y="479" class="small">Softmax</text>
+<rect x="437" y="460" width="136" height="28" class="box" fill="#fcebd8"/><text x="485" y="479" class="small">PV</text>
+<rect x="296" y="500" width="140" height="28" class="box" fill="#ddebfd"/><text x="348" y="519" class="small">QK</text>
+<rect x="437" y="500" width="136" height="28" class="box" fill="#e0f1e8"/><text x="466" y="519" class="small">Softmax</text>
+<rect x="574" y="500" width="136" height="28" class="box" fill="#fcebd8"/><text x="623" y="519" class="small">PV</text>
+<text x="745" y="471" class="small">static persistent: grid-stride</text>
+<text x="745" y="493" class="small">varlen: prefix + atomic task</text>
+<text x="745" y="515" class="small">split decode: per-split CTA + combine</text>
+<line x1="28" y1="547" x2="1132" y2="547" class="sep"/>
+
+<text x="28" y="581" class="sub">3 · Cluster multicast and TMA epilogue, D128 / FP16</text>
+<rect x="28" y="601" width="238" height="112" class="box" fill="#edf3f9"/>
+<text x="44" y="625" class="label">GMEM K/V tile</text><text x="44" y="650" class="small">T0 rank 0 submits TMA</text><text x="44" y="672" class="small">mask 0b11</text><text x="44" y="695" class="small">Both barriers track bytes</text>
+<path d="M266 644H320V614H355" class="arr"/><path d="M266 667H320V706H355" class="arr"/>
+<rect x="356" y="595" width="359" height="58" class="box" fill="#e0f1e8"/>
+<text x="370" y="618" class="label">CTA rank0 · Q tile 0, local K/V</text><text x="370" y="639" class="small">Online softmax + SS or RS PV</text>
+<rect x="356" y="672" width="359" height="58" class="box" fill="#e0f1e8"/>
+<text x="370" y="695" class="label">CTA rank1 · Q tile 1, local K/V</text><text x="370" y="716" class="small">Same multicast, separate accumulator</text>
+<path d="M715 625H770" class="arr"/><path d="M715 702H770" class="arr"/>
+<rect x="771" y="595" width="355" height="135" class="box" fill="#ddebfd"/>
+<text x="786" y="622" class="label">O staging / TMA store</text><text x="786" y="646" class="small">Reuse Q shared memory (16 KiB)</text><text x="786" y="668" class="small">SW128, two boxes 64 × 64</text><text x="786" y="691" class="small">TMA bulk commit + wait</text>
+<text x="28" y="772" class="small">Cluster ranks synchronize before a multicast overwrites K/V; GMMA descriptor start address is masked to its 14-bit field.</text>
+<text x="28" y="794" class="small">The cluster lesson uses one slot per K/V. The separate D128 warp-specialized lesson has two-stage producer/consumer pipelines.</text>
+</svg>

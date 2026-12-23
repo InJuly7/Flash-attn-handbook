@@ -1,6 +1,6 @@
 # 学习进度
 
-已学习 7 / 15.
+已学习 7 / 18.
 
 修改课程勾选后执行 `python3 tools/handbook.py progress` 同步状态.
 
@@ -31,10 +31,13 @@
 
 </details>
 
-<details><summary>FlashAttention V3 (0/2)</summary>
+<details><summary>FlashAttention V3 (0/5)</summary>
 
 - [ ] [FA3 WGMMA MHA 导学](flash-attn-v3/fa3_wgmma_attention.cu) <!-- lesson: fa3.wgmma_attention -->
 - [ ] [FA3 FP16 / FP8 TMA WGMMA 与 Split-KV](flash-attn-v3/fa3_tma_wgmma_attention.cu) <!-- lesson: fa3.tma_wgmma_attention -->
+- [ ] [FA3 D64 SS PV 与 Intra-WG overlap](flash-attn-v3/fa3_intra_overlap_attention.cu) <!-- lesson: fa3.intra_overlap_attention -->
+- [ ] [FA3 Warp Specialization 与 KV Cache 调度](flash-attn-v3/fa3_ws_attention.cu) <!-- lesson: fa3.ws_attention -->
+- [ ] [FA3 Cluster TMA multicast 与 TMA epilogue](flash-attn-v3/fa3_cluster_attention.cu) <!-- lesson: fa3.cluster_attention -->
 
 </details>
 

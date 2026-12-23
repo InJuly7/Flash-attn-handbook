@@ -33,6 +33,8 @@ def run_one(lesson, args):
         "compile": "pass" if result.returncode == 0 else "fail",
         "runs": [],
     }
+    if lesson.get("dependencies"):
+        record["dependencies"] = {path: hashlib.sha256((ROOT/path).read_bytes()).hexdigest() for path in lesson["dependencies"]}
     if args.run and result.returncode == 0:
         for i, case in enumerate(lesson.get("cases", [[]])):
             with (output / f"run-{i}.log").open("w") as log:

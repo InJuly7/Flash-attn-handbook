@@ -47,6 +47,8 @@ def main():
     if not lessons:
         raise SystemExit("No lessons for selected target.")
     paths = [ROOT / lesson["path"] for lesson in lessons] + [ROOT / "curriculum.json", ROOT / "tools/run.py"]
+    paths.extend(ROOT / dependency for lesson in lessons for dependency in lesson.get("dependencies", []))
+    paths = list(dict.fromkeys(paths))
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
         for path in paths:

@@ -41,6 +41,6 @@
 
 ## 4. 学习实现顺序
 
-基础和已有 FA1/FA2 → FA3 WGMMA MHA → CuTe layout / TMA producer → mbarrier 双缓冲及 warp specialization → GEMM-softmax overlap → 完整 dense/causal prefill → varlen/paged KV 和 Split-KV decode → FP8.
+基础和已有 FA1/FA2 → FA3 WGMMA MHA → TMA 双缓冲 FP16/FP8 → Intra-WG GEMM-softmax overlap → warp specialization、persistent scheduler、varlen/paged KV 与 Split-KV → cluster multicast、TMA O epilogue。课程入口见 [FA3](../flash-attn-v3/README.md)，实测覆盖见 [策略对照](../results/strategies/README.md)。
 
 新增课程按实际依赖放入手写 CUDA/inline PTX 或 cutlass-cute/ 目录. 共用机制通过课程 ID 关联多份来源. 后续上游 PR 调查围绕 Hopper MHA 正向路径进行.
